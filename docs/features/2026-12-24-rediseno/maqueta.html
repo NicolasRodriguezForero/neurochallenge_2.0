@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroChallenge · Maqueta del rediseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#050A0F; --superficie:#0D1520; --borde:#1A2535; --texto:#EAF1F7; --suave:#93A4B5;
+  --ya:#00FF87; --memoria:#00CFFF; --espera:#FF6B5E; --punteria:#FFC24B; --logica:#C9D6E2;
+  --tinta:#04120B; --radio:20px;
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+body{background:var(--fondo);color:var(--texto);font:400 1rem/1.5 Inter,system-ui,sans-serif;min-height:100dvh}
+h1,h2,h3,.cifra,.marca{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+.marco{width:min(1180px,100% - 40px);margin-inline:auto}
+
+header{display:flex;align-items:center;gap:28px;padding:20px 0}
+.marca{font-size:1.15rem;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.marca i{width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,var(--espera) 50%,var(--ya) 50%)}
+nav{display:flex;gap:4px}
+nav a{text-decoration:none;padding:10px 14px;border-radius:10px;color:var(--suave);font-weight:500}
+nav a:hover{color:var(--texto)}
+nav a[aria-current=page]{color:var(--texto);background:var(--superficie)}
+
+/* Escenario: aquí pasa el juego */
+.escenario{position:relative;width:100%;height:clamp(400px,62dvh,620px);border-radius:var(--radio);background:var(--superficie);overflow:hidden;display:block;text-align:left;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.escenario.espera{background:var(--espera);color:#1D0503}
+.escenario.ya{background:var(--ya);color:var(--tinta)}
+.lamina{position:absolute;inset:0;padding:clamp(24px,5vw,56px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.lamina h1{font-size:clamp(2.6rem,8.4vw,6.6rem);max-width:11ch}
+.lamina .cifra{font-size:clamp(4.5rem,17vw,12rem);line-height:.9;font-variant-numeric:tabular-nums}
+.lamina .cifra small{font-size:.28em;letter-spacing:-.01em;margin-left:.15em}
+.lamina p{font-size:clamp(1rem,1.6vw,1.2rem);max-width:44ch}
+.lamina .pie{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+
+.disco{position:absolute;right:-6%;bottom:-46%;height:104%;aspect-ratio:1;border-radius:50%;background:var(--espera);animation:disco 5s steps(1) infinite}
+@keyframes disco{0%{background:var(--espera)}64%{background:var(--ya)}}
+@media(max-width:760px){.disco{height:auto;width:62%;right:-24%;bottom:27%}}
+
+/* Regla de intentos */
+.regla{position:relative;height:64px;margin:20px 0 0}
+.regla .eje{position:absolute;left:0;right:0;top:36px;height:1px;background:var(--borde)}
+.regla span{position:absolute;white-space:nowrap;top:42px;font-size:.8rem;color:var(--suave);transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.regla span:first-of-type{transform:none}.regla span:last-of-type{transform:translateX(-100%)}
+.regla b{position:absolute;top:14px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:var(--suave)}
+.regla b.ultimo{background:var(--ya);top:4px;height:32px}
+.nota{color:var(--suave);font-size:.95rem}
+
+.hoy{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:56px 0 88px}
+.hoy h2,.titulo{font-size:clamp(1.9rem,4vw,3rem)}
+.hoy p{color:var(--suave);margin:14px 0 24px;max-width:46ch}
+.boton{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--texto);color:var(--fondo);font-weight:600;text-decoration:none;transition:transform .12s}
+.boton:active{transform:translateY(2px)}
+.boton.sec{background:none;color:var(--texto);box-shadow:inset 0 0 0 1px #34465A}
+.pasos{list-style:none;padding:0;border-top:1px solid var(--borde)}
+.pasos li{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--borde)}
+.pasos .punto{width:14px;height:14px;border-radius:50%;flex:none}
+.pasos strong{font-weight:600}.pasos em{font-style:normal;color:var(--suave);margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* Catálogo: cada reto muestra su propio estímulo */
+.vista{padding:36px 0 88px}
+.titulo{margin-bottom:28px}
+.retos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.reto{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:270px;padding:24px;border-radius:var(--radio);color:var(--tinta);text-decoration:none;overflow:hidden;grid-column:span 2;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.reto:nth-child(-n+2){grid-column:span 3;min-height:320px}
+a.reto:hover{transform:translateY(-4px)}
+.reto h2{font-size:1.7rem}.reto p{font-weight:500;max-width:30ch;margin-top:6px}
+.reto svg{width:120px;height:120px;align-self:flex-end}
+.reto:nth-child(-n+2) svg{width:160px;height:160px}
+.r1{background:var(--ya)}.r2{background:var(--memoria)}.r3{background:var(--punteria)}
+.r4,.r5{background:var(--superficie);color:var(--texto)}.r4 p,.r5 p{color:var(--suave)}
+.celda{fill:#04120b22}.luz{animation:luz 3.2s infinite}.luz.d2{animation-delay:.5s}.luz.d3{animation-delay:1s}.luz.d4{animation-delay:1.5s}
+@keyframes luz{0%,14%{fill:#04120B}22%,100%{fill:#04120b22}}
+.mira{animation:mira 3.6s steps(1) infinite}
+@keyframes mira{0%{transform:translate(0,0)}33%{transform:translate(-34px,22px)}66%{transform:translate(12px,-26px)}}
+.cambio{animation:cambio 3s steps(1) infinite}
+@keyframes cambio{0%{fill:var(--espera)}62%{fill:#04120B}}
+.vieja{animation:vieja 2.6s ease-in-out infinite}
+@keyframes vieja{50%{opacity:.15}}
+
+/* Secuencia y puntería */
+.tablero{position:absolute;inset:0;display:grid;place-content:center;grid-template-columns:repeat(3,clamp(84px,15dvh,130px));grid-auto-rows:clamp(84px,15dvh,130px);gap:12px}
+.tablero button{border-radius:16px;background:var(--borde);transition:background .12s,transform .12s}
+.tablero button.on{background:var(--memoria);transform:scale(.95)}
+.tablero button.mal{background:var(--espera)}
+.marcador{position:absolute;left:24px;top:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.blanco{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:radial-gradient(circle,var(--punteria) 0 22%,var(--superficie) 23% 44%,var(--punteria) 45% 100%);animation:entra .14s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{transform:scale(.5)}}
+
+.resultado{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.resultado .cifra{font-size:clamp(6rem,18vw,13rem);line-height:.85;font-variant-numeric:tabular-nums}
+.barra{height:8px;border-radius:4px;background:var(--borde);overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;transform-origin:left;animation:crece .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes crece{from{transform:scaleX(0)}}
+.linea{margin-bottom:22px}.linea div:first-child{display:flex;justify-content:space-between;font-weight:600}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.dias{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin:12px 0 48px}
+.dias i{aspect-ratio:1;border-radius:6px;background:var(--superficie)}.dias i.si{background:var(--ya)}
+footer{border-top:1px solid var(--borde);padding:24px 0;color:var(--suave);font-size:.9rem}
+
+@media(max-width:760px){
+  header{gap:8px;flex-wrap:wrap}nav a{padding:10px}
+  .hoy,.resultado{grid-template-columns:1fr;gap:28px;padding-top:36px}
+  .retos .reto{grid-column:1/-1;min-height:220px}
+  .dias{grid-template-columns:repeat(7,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="marco">
+  <header>
+    <a class="marca" href="#hoy"><i></i>NeuroChallenge</a>
+    <nav aria-label="Principal"><a href="#hoy">Hoy</a><a href="#retos">Retos</a><a href="#progreso">Progreso</a></nav>
+  </header>
+  <main id="app"></main>
+  <footer>Maqueta del rediseño. Los resultados son tuyos y se guardan solo en este navegador.</footer>
+</div>
+<script>
+const app = document.getElementById("app");
+const CLAVE = "nc-maqueta";
+const datos = JSON.parse(localStorage.getItem(CLAVE) || '{"reaccion":[],"dias":{}}');
+const guardar = () => localStorage.setItem(CLAVE, JSON.stringify(datos));
+const fecha = (d = new Date()) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+const mediana = (l) => { const o = [...l].sort((a, b) => a - b), m = o.length >> 1; return Math.round(o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2); };
+const puntos = (v) => Math.round(Math.min(1, Math.max(0, v)) * 100);
+
+// Mismo azar para todos en la misma fecha
+function semilla(texto) {
+  let h = 2166136261;
+  for (const c of texto) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h += 0x6d2b79f5; let t = Math.imul(h ^ (h >>> 15), 1 | h); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+// Al cambiar de vista se cancelan todos los temporizadores del juego anterior
+let relojes = [];
+const luego = (ms, f) => relojes.push(setTimeout(f, ms));
+const limpiar = () => { relojes.forEach(clearTimeout); relojes = []; };
+
+const RETOS = {
+  reaccion: { nombre: "Reacción", color: "var(--ya)", jugar: reaccion },
+  secuencia: { nombre: "Secuencia", color: "var(--memoria)", jugar: secuencia },
+  punteria: { nombre: "Puntería", color: "var(--punteria)", jugar: punteria },
+};
+
+function regla(intentos) {
+  const x = (ms) => (Math.min(600, Math.max(100, ms)) - 100) / 5;
+  return `<div class="regla" role="img" aria-label="Tus intentos entre 100 y 600 milisegundos: ${intentos.join(", ") || "ninguno"}"><div class="eje"></div>
+    ${intentos.map((ms, i) => `<b class="${i === intentos.length - 1 ? "ultimo" : ""}" style="left:${x(ms)}%"></b>`).join("")}
+    ${[100, 200, 300, 400, 500, 600].map((v) => `<span style="left:${x(v)}%">${v}${v === 600 ? " ms" : ""}</span>`).join("")}</div>`;
+}
+
+/* ---------- Reacción ---------- */
+function reaccion(caja, { rondas = Infinity, azar = Math.random, titulo = "¿Qué tan rápido reaccionas?", alMedir, fin }) {
+  caja.innerHTML = `<button class="escenario"></button>`;
+  const e = caja.firstElementChild, tiempos = [];
+  let fase = "inicio", t0 = 0;
+  const pinta = (clase, html) => { e.className = "escenario " + clase; e.innerHTML = `<div class="lamina" aria-live="polite">${html}</div>`; };
+  const cuenta = () => (rondas < Infinity ? `<p>${tiempos.length} de ${rondas}</p>` : "");
+  pinta("con-disco", `<h1>${titulo}</h1><div class="pie"><p>Toca para empezar. Cuando la pantalla se ponga verde, toca otra vez.</p>${cuenta()}</div>`);
+  e.insertAdjacentHTML("afterbegin", `<span class="disco"></span>`);
+  function esperar() {
+    fase = "espera";
+    pinta("espera", `<h1>Espera el verde</h1>${cuenta()}`);
+    luego(1200 + azar() * 2300, () => { fase = "ya"; pinta("ya", `<h1>¡Ya!</h1>`); requestAnimationFrame(() => (t0 = performance.now())); });
+  }
+  function pulsar() {
+    if (fase === "ya") {
+      if (!t0) return;
+      const ms = Math.round(performance.now() - t0); t0 = 0;
+      tiempos.push(ms); alMedir?.(ms); fase = "fin";
+      const ultimo = tiempos.length === rondas;
+      pinta("", `<div class="cifra">${ms}<small>ms</small></div><div class="pie"><p>${ultimo ? "Ronda completa." : "Toca para repetir."}</p>${cuenta()}</div>`);
+      if (ultimo) { fase = "cerrado"; const m = mediana(tiempos); luego(900, () => fin({ puntaje: puntos((500 - m) / 320), detalle: m + " ms" })); }
+    } else if (fase === "espera") {
+      limpiar(); fase = "fin";
+      pinta("", `<h1>Muy pronto</h1><div class="pie"><p>Tocaste antes del verde. Este intento no cuenta: toca para repetir.</p>${cuenta()}</div>`);
+    } else if (fase !== "cerrado") esperar();
+  }
+  e.addEventListener("pointerdown", pulsar);
+  e.addEventListener("keydown", (ev) => { if ((ev.key === " " || ev.key === "Enter") && !ev.repeat) { ev.preventDefault(); pulsar(); } });
+}
+
+/* ---------- Secuencia ---------- */
+function secuencia(caja, { azar = Math.random, fin }) {
+  const META = 10, orden = [];
+  caja.innerHTML = `<div class="escenario"><p class="marcador" aria-live="polite"></p><div class="tablero">${Array.from({ length: 9 }, (_, i) => `<button aria-label="Casilla ${i + 1}"></button>`).join("")}</div></div>`;
+  const marca = caja.querySelector(".marcador"), casillas = [...caja.querySelectorAll(".tablero button")];
+  let paso = 0, activo = false;
+  const prende = (i, ms) => { casillas[i].classList.add("on"); luego(ms, () => casillas[i].classList.remove("on")); };
+  function nivel() {
+    activo = false; paso = 0; orden.push(orden.length ? (orden.at(-1) + 1 + Math.floor(azar() * 8)) % 9 : Math.floor(azar() * 9));
+    marca.textContent = `Mira · nivel ${orden.length}`;
+    orden.forEach((c, i) => luego(600 + i * 480, () => prende(c, 320)));
+    luego(600 + orden.length * 480, () => { activo = true; marca.textContent = `Repite · nivel ${orden.length}`; });
+  }
+  const cerrar = (n) => { activo = false; luego(900, () => fin({ puntaje: puntos(n / META), detalle: `nivel ${n}` })); };
+  casillas.forEach((b, i) => b.addEventListener("click", () => {
+    if (!activo) return;
+    if (i !== orden[paso]) { b.classList.add("mal"); marca.textContent = "Casilla equivocada"; return cerrar(orden.length - 1); }
+    prende(i, 160);
+    if (++paso === orden.length) orden.length === META ? cerrar(META) : nivel();
+  }));
+  nivel();
+}
+
+/* ---------- Puntería ---------- */
+function punteria(caja, { azar = Math.random, fin }) {
+  const TOTAL = 15; let n = 0, inicio;
+  caja.innerHTML = `<div class="escenario"><p class="marcador">Toca el primer blanco para empezar</p></div>`;
+  const e = caja.firstElementChild, marca = e.firstElementChild;
+  function poner() {
+    const b = document.createElement("button");
+    b.className = "blanco"; b.setAttribute("aria-label", "Blanco");
+    b.style.left = (n ? 10 + azar() * 80 : 50) + "%"; b.style.top = (n ? 18 + azar() * 68 : 50) + "%";
+    const dar = () => {
+      b.remove();
+      if (n === 0) inicio = performance.now();
+      if (n++ === TOTAL) { const ms = Math.round((performance.now() - inicio) / TOTAL); marca.textContent = "Completo"; return luego(500, () => fin({ puntaje: puntos((1200 - ms) / 800), detalle: `${ms} ms por blanco` })); }
+      marca.textContent = `Quedan ${TOTAL + 1 - n}`; poner();
+    };
+    b.addEventListener("pointerdown", dar, { once: true });
+    b.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); dar(); } });
+    e.append(b); if (n) b.focus({ preventScroll: true });
+  }
+  poner();
+}
+
+/* ---------- Vistas ---------- */
+function racha() {
+  const d = new Date(); let n = 0;
+  if (!datos.dias[fecha(d)]) d.setDate(d.getDate() - 1);
+  while (datos.dias[fecha(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+const total = (dia) => Math.round(Object.values(dia).reduce((s, r) => s + r.puntaje, 0) / 3);
+const listaPasos = (dia) => `<ul class="pasos">${Object.entries(RETOS).map(([k, r]) => `<li><span class="punto" style="background:${r.color}"></span><strong>${r.nombre}</strong><em>${dia?.[k]?.detalle ?? { reaccion: "3 intentos", secuencia: "hasta fallar", punteria: "15 blancos" }[k]}</em></li>`).join("")}</ul>`;
+
+function vistaHoy() {
+  const dia = datos.dias[fecha()], n = racha();
+  app.innerHTML = `<div id="caja"></div><div id="intentos"></div>
+    <section class="hoy"><div><h2>${dia ? `Hoy hiciste ${total(dia)} de 100` : "La ronda de hoy"}</h2>
+    <p>${dia ? "Mañana hay una ronda nueva. Mientras tanto puedes practicar cada reto." : "Tres retos en unos dos minutos. Hoy todos reciben la misma secuencia y los mismos blancos, así que puedes comparar tu resultado."}${n > 1 ? ` Llevas ${n} días seguidos.` : ""}</p>
+    <a class="boton" href="${dia ? "#resultado" : "#ronda"}">${dia ? "Ver resultado" : "Jugar la ronda"}</a></div>${listaPasos(dia)}</section>`;
+  const pintar = () => {
+    const l = datos.reaccion.slice(-20);
+    document.getElementById("intentos").innerHTML = l.length ? regla(l) + `<p class="nota">${l.length === 1 ? "Tu primer intento." : `Mediana de tus últimos ${l.length} intentos: ${mediana(l)} ms.`}</p>` : "";
+  };
+  pintar();
+  reaccion(document.getElementById("caja"), { alMedir: (ms) => { datos.reaccion.push(ms); guardar(); pintar(); } });
+}
+
+function vistaRonda() {
+  if (datos.dias[fecha()]) return (location.hash = "#resultado");
+  const claves = Object.keys(RETOS), dia = {};
+  app.innerHTML = `<div id="caja"></div><p class="nota" id="pie" style="padding:20px 0 60px"></p>`;
+  (function sigue(i) {
+    if (i === claves.length) { datos.dias[fecha()] = dia; guardar(); return (location.hash = "#resultado"); }
+    const k = claves[i];
+    document.getElementById("pie").textContent = `Reto ${i + 1} de 3: ${RETOS[k].nombre}`;
+    RETOS[k].jugar(document.getElementById("caja"), { rondas: 3, titulo: "Reacción", azar: semilla(fecha() + k), fin: (r) => { dia[k] = r; sigue(i + 1); } });
+  })(0);
+}
+
+function vistaResultado() {
+  const dia = datos.dias[fecha()];
+  if (!dia) return (location.hash = "#hoy");
+  app.innerHTML = `<section class="vista"><div class="resultado"><div><p class="nota">Ronda de hoy, sobre 100</p><div class="cifra">${total(dia)}</div></div>
+    <div>${Object.entries(RETOS).map(([k, r]) => `<div class="linea"><div><span>${r.nombre}</span><span>${dia[k].detalle}</span></div><div class="barra"><i style="width:${dia[k].puntaje}%;background:${r.color}"></i></div></div>`).join("")}
+    <div class="acciones"><button class="boton" id="copiar">Copiar resultado</button><a class="boton sec" href="#retos">Practicar retos</a></div></div></div></section>`;
+  document.getElementById("copiar").onclick = async (ev) => {
+    const bloques = (p) => "🟩".repeat(Math.round(p / 20)) + "⬛".repeat(5 - Math.round(p / 20));
+    const texto = `NeuroChallenge ${fecha()} · ${total(dia)}/100\n${Object.values(dia).map((r) => bloques(r.puntaje)).join("\n")}\nhttps://neuro-challenge.online`;
+    try { await navigator.clipboard.writeText(texto); ev.target.textContent = "Resultado copiado"; } catch { ev.target.textContent = "No se pudo copiar"; }
+  };
+}
+
+function vistaRetos() {
+  const cuadros = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<rect x="${(i % 3) * 42}" y="${Math.floor(i / 3) * 42}" width="36" height="36" rx="8" class="celda ${{ 1: "luz", 5: "luz d2", 6: "luz d3", 4: "luz d4" }[i] || ""}"/>`).join("");
+  const triqui = (vieja) => `<g fill="none" stroke-width="7" stroke-linecap="round"><path stroke="#34465A" stroke-width="3" d="M42 4v112M80 4v112M4 42h112M4 80h112"/><path class="${vieja}" stroke="var(--texto)" d="M12 12l18 18M30 12L12 30"/><path stroke="var(--texto)" d="M52 52l18 18M70 52L52 70"/><circle stroke="var(--ya)" cx="99" cy="23" r="10"/><circle stroke="var(--ya)" cx="23" cy="99" r="10"/></g>`;
+  app.innerHTML = `<section class="vista"><h1 class="titulo">Elige un reto</h1><div class="retos">
+    <a class="reto r1" href="#jugar/reaccion"><div><h2>Reacción</h2><p>Toca apenas cambie el color.</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cambio" cx="60" cy="60" r="56"/></svg></a>
+    <a class="reto r2" href="#jugar/secuencia"><div><h2>Secuencia</h2><p>Repite el orden. Cada nivel suma una casilla.</p></div><svg viewBox="0 0 120 120" aria-hidden="true">${cuadros}</svg></a>
+    <a class="reto r3" href="#jugar/punteria"><div><h2>Puntería</h2><p>15 blancos, lo más rápido que puedas.</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><g class="mira"><circle cx="70" cy="60" r="28"/><circle cx="70" cy="60" r="18" fill="var(--punteria)"/><circle cx="70" cy="60" r="8"/></g></svg></a>
+    <div class="reto r4"><div><h2>Triqui</h2><p>Contra la máquina, en tres dificultades. No jugable en esta maqueta.</p></div><svg viewBox="0 0 120 120" aria-hidden="true">${triqui("")}</svg></div>
+    <div class="reto r5"><div><h2>Triqui infinito</h2><p>Tu ficha más vieja desaparece. No jugable en esta maqueta.</p></div><svg viewBox="0 0 120 120" aria-hidden="true">${triqui("vieja")}</svg></div>
+  </div></section>`;
+}
+
+function vistaJugar(k) {
+  const r = RETOS[k]; if (!r) return (location.hash = "#retos");
+  app.innerHTML = `<div id="caja"></div><div class="acciones" style="padding-bottom:60px"><a class="boton sec" href="#retos">Volver a retos</a></div>`;
+  const caja = document.getElementById("caja");
+  (function partida() {
+    r.jugar(caja, { rondas: 5, titulo: r.nombre, alMedir: (ms) => { datos.reaccion.push(ms); guardar(); }, fin: (res) => {
+      caja.innerHTML = `<div class="escenario"><div class="lamina" style="pointer-events:auto"><h1>${res.detalle}</h1><div class="pie"><p>${res.puntaje} de 100</p><button class="boton">Jugar otra vez</button></div></div></div>`;
+      caja.querySelector(".boton").onclick = partida; caja.querySelector(".boton").focus({ preventScroll: true });
+    } });
+  })();
+}
+
+function vistaProgreso() {
+  const l = datos.reaccion.slice(-20), dias = Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return fecha(d); });
+  const jugados = dias.filter((d) => datos.dias[d]).length;
+  app.innerHTML = `<section class="vista"><h1 class="titulo">Tu progreso</h1>
+    <h3>Rondas de los últimos 14 días: ${jugados}</h3><div class="dias" role="img" aria-label="${jugados} de 14 días jugados">${dias.map((d) => `<i class="${datos.dias[d] ? "si" : ""}" title="${d}"></i>`).join("")}</div>
+    <h3>Tiempo de reacción</h3>${l.length ? regla(l) + `<p class="nota">Mejor: ${Math.min(...datos.reaccion)} ms. Mediana de los últimos ${l.length}: ${mediana(l)} ms.</p>` : `<p class="nota" style="margin:12px 0 20px">Aún no tienes intentos. El primero toma menos de cinco segundos.</p><a class="boton" href="#hoy">Medir mi reacción</a>`}</section>`;
+}
+
+function ir() {
+  limpiar();
+  const [v, k] = (location.hash.slice(1) || "hoy").split("/");
+  ({ hoy: vistaHoy, ronda: vistaRonda, resultado: vistaResultado, retos: vistaRetos, progreso: vistaProgreso, jugar: () => vistaJugar(k) }[v] || vistaHoy)();
+  const activa = { ronda: "hoy", resultado: "hoy", jugar: "retos" }[v] || v;
+  document.querySelectorAll("nav a").forEach((a) => (a.hash === "#" + activa ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", ir);
+ir();
+</script>
+</body>
+</html>

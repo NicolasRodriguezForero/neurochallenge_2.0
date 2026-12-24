@@ -1,192 +1,67 @@
-import { useState, useEffect, createContext, useContext } from "react";
+import { useSyncExternalStore } from "react";
+import { pedir } from "@/motor/api";
+import { olvidarSubidas, sincronizar } from "@/progreso/partidas";
 
-// Types
-interface User {
+export interface User {
   id: string;
   username: string;
   email: string;
-  isAdmin: boolean;
-  total_score: number;
   created_at: string;
-  avatar_url?: string;
+  is_superuser: boolean;
+  perfil_publico: boolean;
 }
 
-interface LoginCredentials {
-  email: string; // Using username because FastAPI OAuth2 expects this
-  password: string;
+/* La sesión vive en una cookie que esta página no puede leer: aquí solo se
+ * guarda quién es la persona. */
+let estado: { user: User | null; isLoading: boolean } = { user: null, isLoading: true };
+const oyentes = new Set<() => void>();
+
+function fijar(user: User | null) {
+  estado = { user, isLoading: false };
+  oyentes.forEach((avisar) => avisar());
 }
 
-interface AuthContextType {
-  user: User | null;
-  authToken: string | null;
-  isLoading: boolean;
-  isAuthenticated: boolean;
-  login: (credentials: LoginCredentials) => Promise<void>;
-  logout: () => void;
-  error: string | null;
+function entrar(user: User) {
+  fijar(user);
+  sincronizar().catch(() => undefined); // se reintenta en la próxima visita
 }
 
-// Create context
-const AuthContext = createContext<AuthContextType | null>(null);
+export const cargarSesion = () =>
+  pedir<User | null>("/users/sesion")
+    .then((user) => (user ? entrar(user) : fijar(null)))
+    .catch(() => fijar(null));
 
-// Token storage helpers
-const setToken = (token: string) => {
-  localStorage.setItem("neurochallenge-auth-token", token);
-};
+export const login = async (datos: { email: string; password: string }) =>
+  entrar(await pedir<User>("/users/login", "POST", datos));
 
-const getToken = (): string | null => {
-  return localStorage.getItem("neurochallenge-auth-token");
-};
+export const registrar = async (datos: { username: string; email: string; password: string }) =>
+  entrar(await pedir<User>("/users/register", "POST", datos));
 
-const removeToken = () => {
-  localStorage.removeItem("neurochallenge-auth-token");
-};
+export const cambiarContrasena = async (datos: { token: string; password: string }) =>
+  entrar(await pedir<User>("/users/recuperar/confirmar", "POST", datos));
 
-// Auth Provider component
-export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const [authToken, setAuthToken] = useState<string | null>(null);
+export const cambiarCuenta = async (datos: Partial<Pick<User, "username" | "perfil_publico">>) =>
+  fijar(await pedir<User>("/users/me", "PATCH", datos));
 
-  // Check if user is already logged in on mount
-  useEffect(() => {
-    const initAuth = async () => {
-      const token = getToken();
-      if (token) {
-        try {
-          const response = await fetch("/api/users/me", {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          });
+export async function logout() {
+  await pedir("/users/logout", "POST");
+  olvidarSubidas();
+  fijar(null);
+}
 
-          if (response.ok) {
-            const userData = await response.json();
-            setUser({
-              id: userData.id,
-              username: userData.username,
-              email: userData.email,
-              isAdmin: userData.is_superuser,
-              total_score: userData.total_score,
-              created_at: userData.created_at,
-              avatar_url: userData.avatar_url,
-            });
-            setAuthToken(token);
-          } else {
-            // If token is invalid, remove it
-            removeToken();
-          }
-        } catch (err) {
-          console.error("Error during auth initialization:", err);
-          removeToken();
-        }
-      }
-      setIsLoading(false);
-    };
+export async function borrarCuenta(username: string) {
+  await pedir("/users/me/borrar", "POST", { username });
+  olvidarSubidas();
+  fijar(null);
+}
 
-    initAuth();
-  }, []);
-
-  // Login function
-  const login = async (credentials: LoginCredentials) => {
-    setIsLoading(true);
-    setError(null);
-
-    // Check if credentials have allowed length
-    if (credentials.email.length < 5 || credentials.password.length < 5) {
-      setError("Username and password must be at least 5 characters long");
-      setIsLoading(false);
-      return;
-    }
-    // Check if credentials are not too long
-    if (credentials.email.length > 20 || credentials.password.length > 20) {
-      setError("Username and password must be at most 20 characters long");
-      setIsLoading(false);
-      return;
-    }
-
-    try {
-      // // FormData for OAuth2 compatibility
-      // const formData = new URLSearchParams();
-      // formData.append("username", credentials.username);
-      // formData.append("password", credentials.password);
-
-      const jsonData = JSON.stringify(credentials);
-
-      const response = await fetch(`/api/users/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: jsonData,
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Login failed");
-      }
-
-      // Save token
-      setToken(data.access_token);
-      setAuthToken(data.access_token);
-
-      // Get user data
-      const userResponse = await fetch(`/api/users/me`, {
-        headers: {
-          Authorization: `Bearer ${data.access_token}`,
-        },
-      });
-
-      if (!userResponse.ok) {
-        throw new Error("Failed to get user data");
-      }
-
-      const userData = await userResponse.json();
-      setUser({
-        id: userData.id,
-        username: userData.username,
-        email: userData.email,
-        isAdmin: userData.is_superuser,
-        total_score: userData.total_score,
-        created_at: userData.created_at,
-        avatar_url: userData.avatar_url,
-      });
-    } catch (err: any) {
-      setError(err.message || "An error occurred during login");
-      throw err;
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Logout function
-  const logout = () => {
-    removeToken();
-    setUser(null);
-  };
-
-  const value = {
-    user,
-    authToken,
-    isLoading,
-    isAuthenticated: !!user,
-    login,
-    logout,
-    error,
-  };
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-};
-
-// Hook to use the auth context
-export const useAuth = (): AuthContextType => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
-  return context;
-};
-
-export default useAuth;
+export default function useAuth() {
+  const actual = useSyncExternalStore(
+    (avisar) => {
+      oyentes.add(avisar);
+      return () => oyentes.delete(avisar);
+    },
+    () => estado
+  );
+  return { ...actual, isAuthenticated: !!actual.user };
+}

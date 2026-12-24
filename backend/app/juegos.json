@@ -1,0 +1,489 @@
+{
+  "reaccion": {
+    "nombre": "Reacción",
+    "familia": "reflejos",
+    "unidad": "ms",
+    "menorEsMejor": true,
+    "escala": [
+      500,
+      180
+    ],
+    "limites": [
+      100,
+      3000
+    ],
+    "duracionMinima": 3000,
+    "diaria": true,
+    "sala": true,
+    "variantes": []
+  },
+  "falsa-alarma": {
+    "nombre": "Falsa alarma",
+    "familia": "reflejos",
+    "unidad": "ms",
+    "menorEsMejor": true,
+    "escala": [
+      700,
+      300
+    ],
+    "limites": [
+      150,
+      2500
+    ],
+    "duracionMinima": 7000,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "doble"
+    ]
+  },
+  "justo-a-tiempo": {
+    "nombre": "Justo a tiempo",
+    "familia": "reflejos",
+    "unidad": "ms",
+    "menorEsMejor": true,
+    "escala": [
+      250,
+      20
+    ],
+    "limites": [
+      0,
+      1500
+    ],
+    "duracionMinima": 2500,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "doble"
+    ]
+  },
+  "doble-via": {
+    "nombre": "Doble vía",
+    "familia": "reflejos",
+    "unidad": "aciertos",
+    "menorEsMejor": false,
+    "escala": [
+      5,
+      40
+    ],
+    "limites": [
+      0,
+      150
+    ],
+    "duracionMinima": 29000,
+    "diaria": true,
+    "sala": true,
+    "variantes": []
+  },
+  "secuencia": {
+    "nombre": "Secuencia",
+    "familia": "memoria",
+    "unidad": "niveles",
+    "menorEsMejor": false,
+    "escala": [
+      0,
+      10
+    ],
+    "limites": [
+      0,
+      60
+    ],
+    "duracionMinima": 1200,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "espejo",
+      "doble"
+    ]
+  },
+  "cuadricula": {
+    "nombre": "Cuadrícula",
+    "familia": "memoria",
+    "unidad": "niveles",
+    "menorEsMejor": false,
+    "escala": [
+      0,
+      12
+    ],
+    "limites": [
+      0,
+      60
+    ],
+    "duracionMinima": 1200,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "espejo",
+      "oscuras"
+    ]
+  },
+  "orden": {
+    "nombre": "Orden",
+    "familia": "memoria",
+    "unidad": "números",
+    "menorEsMejor": false,
+    "escala": [
+      3,
+      11
+    ],
+    "limites": [
+      0,
+      30
+    ],
+    "duracionMinima": 800,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "espejo",
+      "oscuras"
+    ]
+  },
+  "cifras": {
+    "nombre": "Cifras",
+    "familia": "memoria",
+    "unidad": "cifras",
+    "menorEsMejor": false,
+    "escala": [
+      2,
+      11
+    ],
+    "limites": [
+      0,
+      40
+    ],
+    "duracionMinima": 1500,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "doble"
+    ]
+  },
+  "eco": {
+    "nombre": "Eco",
+    "familia": "memoria",
+    "unidad": "% de aciertos",
+    "menorEsMejor": false,
+    "escala": [
+      50,
+      97
+    ],
+    "limites": [
+      0,
+      100
+    ],
+    "duracionMinima": 25000,
+    "diaria": false,
+    "sala": false,
+    "variantes": []
+  },
+  "tinta": {
+    "nombre": "Tinta",
+    "familia": "atencion",
+    "unidad": "aciertos",
+    "menorEsMejor": false,
+    "escala": [
+      4,
+      32
+    ],
+    "limites": [
+      0,
+      120
+    ],
+    "duracionMinima": 29000,
+    "diaria": true,
+    "sala": true,
+    "variantes": []
+  },
+  "el-distinto": {
+    "nombre": "El distinto",
+    "familia": "atencion",
+    "unidad": "niveles",
+    "menorEsMejor": false,
+    "escala": [
+      0,
+      22
+    ],
+    "limites": [
+      0,
+      100
+    ],
+    "duracionMinima": 800,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "espejo",
+      "oscuras"
+    ]
+  },
+  "caza": {
+    "nombre": "Caza",
+    "familia": "atencion",
+    "unidad": "s",
+    "menorEsMejor": true,
+    "escala": [
+      60000,
+      18000
+    ],
+    "limites": [
+      4000,
+      600000
+    ],
+    "duracionMinima": 4000,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "oscuras"
+    ]
+  },
+  "rastro": {
+    "nombre": "Rastro",
+    "familia": "atencion",
+    "unidad": "bolas de 12",
+    "menorEsMejor": false,
+    "escala": [
+      4,
+      12
+    ],
+    "limites": [
+      0,
+      12
+    ],
+    "duracionMinima": 12000,
+    "diaria": false,
+    "sala": false,
+    "variantes": [
+      "doble",
+      "espejo"
+    ]
+  },
+  "punteria": {
+    "nombre": "Puntería",
+    "familia": "coordinacion",
+    "unidad": "ms por blanco",
+    "menorEsMejor": true,
+    "escala": [
+      1200,
+      400
+    ],
+    "limites": [
+      120,
+      10000
+    ],
+    "duracionMinima": 1800,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "espejo",
+      "oscuras"
+    ]
+  },
+  "pulso": {
+    "nombre": "Pulso",
+    "familia": "coordinacion",
+    "unidad": "ms de desvío",
+    "menorEsMejor": true,
+    "escala": [
+      140,
+      15
+    ],
+    "limites": [
+      0,
+      1000
+    ],
+    "duracionMinima": 4000,
+    "diaria": true,
+    "sala": true,
+    "variantes": []
+  },
+  "trazo": {
+    "nombre": "Trazo",
+    "familia": "coordinacion",
+    "unidad": "s",
+    "menorEsMejor": true,
+    "escala": [
+      25000,
+      6000
+    ],
+    "limites": [
+      1000,
+      300000
+    ],
+    "duracionMinima": 1000,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "espejo",
+      "oscuras"
+    ]
+  },
+  "orbita": {
+    "nombre": "Órbita",
+    "familia": "coordinacion",
+    "unidad": "saltos",
+    "menorEsMejor": false,
+    "escala": [
+      0,
+      20
+    ],
+    "limites": [
+      0,
+      500
+    ],
+    "duracionMinima": 300,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "doble",
+      "espejo"
+    ]
+  },
+  "triqui": {
+    "nombre": "Triqui",
+    "familia": "estrategia",
+    "unidad": "victorias",
+    "menorEsMejor": false,
+    "escala": [
+      0,
+      6
+    ],
+    "limites": [
+      0,
+      60
+    ],
+    "duracionMinima": 1000,
+    "diaria": false,
+    "sala": false,
+    "variantes": []
+  },
+  "triqui-infinito": {
+    "nombre": "Triqui infinito",
+    "familia": "estrategia",
+    "unidad": "victorias",
+    "menorEsMejor": false,
+    "escala": [
+      0,
+      6
+    ],
+    "limites": [
+      0,
+      60
+    ],
+    "duracionMinima": 1000,
+    "diaria": false,
+    "sala": false,
+    "variantes": []
+  },
+  "calculo": {
+    "nombre": "Cálculo",
+    "familia": "estrategia",
+    "unidad": "aciertos",
+    "menorEsMejor": false,
+    "escala": [
+      4,
+      30
+    ],
+    "limites": [
+      0,
+      120
+    ],
+    "duracionMinima": 29000,
+    "diaria": true,
+    "sala": true,
+    "variantes": []
+  },
+  "luces": {
+    "nombre": "Luces",
+    "familia": "estrategia",
+    "unidad": "toques",
+    "menorEsMejor": true,
+    "escala": [
+      45,
+      12
+    ],
+    "limites": [
+      12,
+      999
+    ],
+    "duracionMinima": 2000,
+    "diaria": true,
+    "sala": true,
+    "variantes": [
+      "espejo"
+    ]
+  },
+  "balanza": {
+    "nombre": "Balanza",
+    "familia": "estrategia",
+    "unidad": "aciertos",
+    "menorEsMejor": false,
+    "escala": [
+      3,
+      22
+    ],
+    "limites": [
+      0,
+      100
+    ],
+    "duracionMinima": 29000,
+    "diaria": true,
+    "sala": true,
+    "variantes": []
+  },
+  "camino": {
+    "nombre": "Camino",
+    "familia": "estrategia",
+    "unidad": "s",
+    "menorEsMejor": true,
+    "escala": [
+      90000,
+      12000
+    ],
+    "limites": [
+      1500,
+      900000
+    ],
+    "duracionMinima": 1500,
+    "diaria": true,
+    "sala": false,
+    "variantes": [
+      "espejo",
+      "oscuras"
+    ]
+  },
+  "patron": {
+    "nombre": "Patrón",
+    "familia": "estrategia",
+    "unidad": "niveles",
+    "menorEsMejor": false,
+    "escala": [
+      0,
+      14
+    ],
+    "limites": [
+      0,
+      60
+    ],
+    "duracionMinima": 800,
+    "diaria": true,
+    "sala": false,
+    "variantes": []
+  },
+  "rafaga": {
+    "nombre": "Ráfaga",
+    "familia": "modo",
+    "unidad": "seguidos",
+    "menorEsMejor": false,
+    "escala": [
+      0,
+      40
+    ],
+    "limites": [
+      0,
+      1000
+    ],
+    "duracionMinima": 1500,
+    "diaria": false,
+    "sala": false,
+    "variantes": []
+  }
+}

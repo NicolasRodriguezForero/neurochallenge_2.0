@@ -1,0 +1,24 @@
+# Imagen de producción: lleva el código dentro, aplica migraciones y no recarga
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY alembic.ini .
+COPY alembic ./alembic
+COPY app ./app
+
+RUN useradd --system --no-create-home api
+USER api
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD python -c "import os,urllib.request as u; u.urlopen(f'http://127.0.0.1:{os.getenv(\"PORT\",\"8000\")}/api/salud',timeout=4)"
+
+# Host vacío: escucha en IPv4 e IPv6, que es lo que usa la red interna de Railway.
+# Un solo proceso: las salas en vivo y los límites de intentos viven en memoria
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host '' --port ${PORT:-8000}"]

@@ -1,81 +1,38 @@
-from datetime import datetime, timedelta
-from typing import Optional
+from datetime import datetime, timedelta, timezone
 
 import bcrypt
-from jose import jwt
+from jose import JWTError, jwt
 
-from app.config.environment import JWT_EXPIRATION, SECRET_KEY
+from app.config.environment import SECRET_KEY
+
+ALGORITMO = "HS256"
+# Se compara contra este hash cuando el correo no existe, para responder en el mismo tiempo
+HASH_SENUELO = bcrypt.hashpw(b"nadie", bcrypt.gensalt()).decode()
+SIN_CONTRASENA = "!"
 
 
-def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
-    """
-    Create a JWT token for authentication
-    
-    Args:
-        data: Data to encode in the token
-        expires_delta: Optional time delta for token expiration
-        
-    Returns:
-        Encoded JWT token as string
-    """
-    to_encode = data.copy()
-    
-    if expires_delta:
-        expire = datetime.utcnow() + expires_delta
-    else:
-        expire = datetime.utcnow() + timedelta(
-            minutes=JWT_EXPIRATION
-        )
-        
-    to_encode.update({"exp": expire})
-    encoded_jwt = jwt.encode(
-        to_encode, 
-        SECRET_KEY, 
-        algorithm="HS256"
+def firmar(datos: dict, tipo: str, vida: timedelta) -> str:
+    """Firma un token. El tipo evita usar un token de partida como sesión."""
+    ahora = datetime.now(timezone.utc)
+    return jwt.encode(
+        {**datos, "tipo": tipo, "iat": ahora, "exp": ahora + vida}, SECRET_KEY, algorithm=ALGORITMO
     )
-    
-    return encoded_jwt
+
+
+def leer_token(token: str, tipo: str) -> dict | None:
+    """Devuelve los datos del token, o None si no es válido, venció o es de otro tipo."""
+    try:
+        datos = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITMO])
+    except JWTError:
+        return None
+    return datos if datos.get("tipo") == tipo else None
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """
-    Verify a password against a hash
-    
-    Args:
-        plain_password: Password in plain text
-        hashed_password: Hashed password for verification
-        
-    Returns:
-        True if password matches, False otherwise
-    """
-    # Convert string to bytes if it's not already bytes
-    if isinstance(plain_password, str):
-        plain_password = plain_password.encode('utf-8')
-        
-    if isinstance(hashed_password, str):
-        hashed_password = hashed_password.encode('utf-8')
-        
-    return bcrypt.checkpw(plain_password, hashed_password)
+    if hashed_password == SIN_CONTRASENA:
+        return False
+    return bcrypt.checkpw(plain_password.encode("utf-8"), hashed_password.encode("utf-8"))
 
 
 def get_password_hash(password: str) -> str:
-    """
-    Hash a password for storing
-    
-    Args:
-        password: Password in plain text
-        
-    Returns:
-        Hashed password as string
-    """
-    # Convert string to bytes if it's not already bytes
-    if isinstance(password, str):
-        password = password.encode('utf-8')
-        
-    hashed_password = bcrypt.hashpw(password, bcrypt.gensalt())
-    
-    # Return as string for easier database storage
-    if isinstance(hashed_password, bytes):
-        return hashed_password.decode('utf-8')
-    
-    return hashed_password
+    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")

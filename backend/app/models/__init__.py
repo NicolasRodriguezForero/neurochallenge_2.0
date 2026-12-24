@@ -1,8 +1,8 @@
 from app.models.user import User
-from app.models.challenge import Challenge
-from app.models.result import Result
-from app.models.details import Detail
-from app.models.game import Game
+from app.models.partida import Ajuste, Conteo, Partida, Recuperacion, Reto, Seguido
 
 # Expose all models
-__all__ = ["User", "Challenge", "Result", "Game", "Detail"]
+__all__ = [
+    "User", "Ajuste", "Conteo", "Partida", "Recuperacion", "Reto",
+    "Seguido",
+]

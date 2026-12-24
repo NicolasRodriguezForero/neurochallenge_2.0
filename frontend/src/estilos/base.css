@@ -1,0 +1,111 @@
+/* El color es el estímulo: verde es "actúa" y coral es "espera". Todo plano. */
+:root {
+  --fondo: #050a0f;
+  --superficie: #0d1520;
+  --borde: #1a2535;
+  --linea: #34465a;
+  --texto: #eaf1f7;
+  --suave: #93a4b5;
+  --ya: #00ff87;
+  --espera: #ff6b5e;
+  --oscuro: #04120b;
+
+  --reflejos: #00ff87;
+  --memoria: #00cfff;
+  --atencion: #ff8fcf;
+  --coordinacion: #ffc24b;
+  --estrategia: #c9d6e2;
+
+  --radio: 20px;
+  --radio-punto: 50%;
+  --rebote: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --titulos: "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
+}
+
+/* Temas que se desbloquean jugando. Cambian el ambiente, nunca los estímulos. */
+[data-tema="arcilla"] {
+  --fondo: #120b08; --superficie: #20140f; --borde: #35231b; --linea: #5c4133; --suave: #b5a093;
+  --reflejos: #a8e05f; --memoria: #6fc7d9; --atencion: #ff9d8a; --coordinacion: #f2b04c; --estrategia: #e6d5c3;
+}
+[data-tema="noche"] {
+  --fondo: #0b0818; --superficie: #171230; --borde: #281f4d; --linea: #4b3f80; --suave: #a59ccb;
+  --reflejos: #7dffb2; --memoria: #7db8ff; --atencion: #ff9df0; --coordinacion: #ffd27d; --estrategia: #d3ccf5;
+}
+[data-tema="tablero"] {
+  --fondo: #08130f; --superficie: #10231c; --borde: #1c3a2f; --linea: #37604f; --suave: #97b5a8;
+  --radio: 6px; --radio-punto: 4px;
+}
+[data-tema="tinta"] {
+  --fondo: #000; --superficie: #111; --borde: #262626; --linea: #4a4a4a; --suave: #a3a3a3;
+  --reflejos: #fff; --memoria: #e0e0e0; --atencion: #c8c8c8; --coordinacion: #f0f0f0; --estrategia: #d8d8d8;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    background: var(--fondo);
+    color: var(--texto);
+    font: 400 1rem/1.5 "Inter Variable", system-ui, sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, .cifra {
+    font-family: var(--titulos);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    word-spacing: 0.06em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
+  h3 { font-size: 1.15rem; letter-spacing: -0.015em; }
+  .cifra { font-variant-numeric: tabular-nums; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+}
+
+.quieto *:not(.mecha), .quieto *::before, .quieto *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.marco { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.nota { color: var(--suave); font-size: 0.95rem; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 22px; border-radius: 12px;
+  background: var(--texto); color: var(--fondo); font-weight: 600; text-decoration: none;
+  transition: transform 0.12s;
+}
+.boton:active { transform: translateY(2px); }
+.boton:disabled { opacity: 0.5; }
+.boton.sec { background: none; color: var(--texto); box-shadow: inset 0 0 0 1px var(--linea); }
+.boton.peligro { background: none; color: var(--espera); box-shadow: inset 0 0 0 1px var(--espera); }
+.boton.liso { background: none; color: var(--suave); padding: 0 10px; }
+.boton.liso:hover { color: var(--texto); }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.campo { display: grid; gap: 6px; }
+.campo span { font-weight: 600; font-size: 0.95rem; }
+.campo input {
+  min-height: 48px; padding: 0 14px; border-radius: 12px; width: 100%;
+  background: var(--superficie); border: 1px solid var(--linea); color: var(--texto); font-size: 1rem;
+}
+.campo small { color: var(--suave); }
+.aviso { border-radius: 12px; padding: 12px 16px; background: var(--superficie); border-left: 4px solid var(--linea); }
+.aviso.mal { border-color: var(--espera); }
+.aviso.bien { border-color: var(--ya); }
+
+.interruptor { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; padding: 14px 0; text-align: left; border-bottom: 1px solid var(--borde); }
+.interruptor i { flex: none; width: 48px; height: 28px; border-radius: 14px; background: var(--borde); position: relative; transition: background 0.15s; }
+.interruptor i::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--suave); transition: transform 0.15s var(--rebote); }
+.interruptor[aria-checked="true"] i { background: var(--ya); }
+.interruptor[aria-checked="true"] i::after { transform: translateX(20px); background: var(--oscuro); }
+:is(h1, h2) + .nota { margin-top: 10px; }
+:is(h1, h2) + .campo { margin-top: 16px; }

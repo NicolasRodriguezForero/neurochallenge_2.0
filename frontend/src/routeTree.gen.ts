@@ -12,8 +12,22 @@
 
 import { Route as rootRoute } from './routes/__root'
 import { Route as SigninImport } from './routes/signin'
+import { Route as SemanaImport } from './routes/semana'
+import { Route as RondaImport } from './routes/ronda'
+import { Route as RecuperarImport } from './routes/recuperar'
+import { Route as RankingImport } from './routes/ranking'
+import { Route as RafagaImport } from './routes/rafaga'
+import { Route as ProgresoImport } from './routes/progreso'
+import { Route as PrivacidadImport } from './routes/privacidad'
+import { Route as CuentaImport } from './routes/cuenta'
 import { Route as IndexImport } from './routes/index'
+import { Route as SalaIndexImport } from './routes/sala/index'
+import { Route as JuegosIndexImport } from './routes/juegos/index'
 import { Route as ChallengesIndexImport } from './routes/challenges/index'
+import { Route as UNombreImport } from './routes/u/$nombre'
+import { Route as SalaCodigoImport } from './routes/sala/$codigo'
+import { Route as RetoIdImport } from './routes/reto/$id'
+import { Route as JuegosSlugImport } from './routes/juegos/$slug'
 import { Route as ChallengesTicTacToeInfiniteImport } from './routes/challenges/tic-tac-toe-infinite'
 import { Route as ChallengesTicTacToeImport } from './routes/challenges/tic-tac-toe'
 import { Route as ChallengesSequenceMemoryImport } from './routes/challenges/sequence-memory'
@@ -28,15 +42,99 @@ const SigninRoute = SigninImport.update({
   getParentRoute: () => rootRoute,
 } as any)
 
+const SemanaRoute = SemanaImport.update({
+  id: '/semana',
+  path: '/semana',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const RondaRoute = RondaImport.update({
+  id: '/ronda',
+  path: '/ronda',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const RecuperarRoute = RecuperarImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const RankingRoute = RankingImport.update({
+  id: '/ranking',
+  path: '/ranking',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const RafagaRoute = RafagaImport.update({
+  id: '/rafaga',
+  path: '/rafaga',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const ProgresoRoute = ProgresoImport.update({
+  id: '/progreso',
+  path: '/progreso',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const PrivacidadRoute = PrivacidadImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const CuentaRoute = CuentaImport.update({
+  id: '/cuenta',
+  path: '/cuenta',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const IndexRoute = IndexImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRoute,
 } as any)
 
+const SalaIndexRoute = SalaIndexImport.update({
+  id: '/sala/',
+  path: '/sala/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const JuegosIndexRoute = JuegosIndexImport.update({
+  id: '/juegos/',
+  path: '/juegos/',
+  getParentRoute: () => rootRoute,
+} as any)
+
 const ChallengesIndexRoute = ChallengesIndexImport.update({
   id: '/challenges/',
   path: '/challenges/',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const UNombreRoute = UNombreImport.update({
+  id: '/u/$nombre',
+  path: '/u/$nombre',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const SalaCodigoRoute = SalaCodigoImport.update({
+  id: '/sala/$codigo',
+  path: '/sala/$codigo',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const RetoIdRoute = RetoIdImport.update({
+  id: '/reto/$id',
+  path: '/reto/$id',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const JuegosSlugRoute = JuegosSlugImport.update({
+  id: '/juegos/$slug',
+  path: '/juegos/$slug',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -82,6 +180,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexImport
       parentRoute: typeof rootRoute
     }
+    '/cuenta': {
+      id: '/cuenta'
+      path: '/cuenta'
+      fullPath: '/cuenta'
+      preLoaderRoute: typeof CuentaImport
+      parentRoute: typeof rootRoute
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadImport
+      parentRoute: typeof rootRoute
+    }
+    '/progreso': {
+      id: '/progreso'
+      path: '/progreso'
+      fullPath: '/progreso'
+      preLoaderRoute: typeof ProgresoImport
+      parentRoute: typeof rootRoute
+    }
+    '/rafaga': {
+      id: '/rafaga'
+      path: '/rafaga'
+      fullPath: '/rafaga'
+      preLoaderRoute: typeof RafagaImport
+      parentRoute: typeof rootRoute
+    }
+    '/ranking': {
+      id: '/ranking'
+      path: '/ranking'
+      fullPath: '/ranking'
+      preLoaderRoute: typeof RankingImport
+      parentRoute: typeof rootRoute
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarImport
+      parentRoute: typeof rootRoute
+    }
+    '/ronda': {
+      id: '/ronda'
+      path: '/ronda'
+      fullPath: '/ronda'
+      preLoaderRoute: typeof RondaImport
+      parentRoute: typeof rootRoute
+    }
+    '/semana': {
+      id: '/semana'
+      path: '/semana'
+      fullPath: '/semana'
+      preLoaderRoute: typeof SemanaImport
+      parentRoute: typeof rootRoute
+    }
     '/signin': {
       id: '/signin'
       path: '/signin'
@@ -124,11 +278,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChallengesTicTacToeInfiniteImport
       parentRoute: typeof rootRoute
     }
+    '/juegos/$slug': {
+      id: '/juegos/$slug'
+      path: '/juegos/$slug'
+      fullPath: '/juegos/$slug'
+      preLoaderRoute: typeof JuegosSlugImport
+      parentRoute: typeof rootRoute
+    }
+    '/reto/$id': {
+      id: '/reto/$id'
+      path: '/reto/$id'
+      fullPath: '/reto/$id'
+      preLoaderRoute: typeof RetoIdImport
+      parentRoute: typeof rootRoute
+    }
+    '/sala/$codigo': {
+      id: '/sala/$codigo'
+      path: '/sala/$codigo'
+      fullPath: '/sala/$codigo'
+      preLoaderRoute: typeof SalaCodigoImport
+      parentRoute: typeof rootRoute
+    }
+    '/u/$nombre': {
+      id: '/u/$nombre'
+      path: '/u/$nombre'
+      fullPath: '/u/$nombre'
+      preLoaderRoute: typeof UNombreImport
+      parentRoute: typeof rootRoute
+    }
     '/challenges/': {
       id: '/challenges/'
       path: '/challenges'
       fullPath: '/challenges'
       preLoaderRoute: typeof ChallengesIndexImport
+      parentRoute: typeof rootRoute
+    }
+    '/juegos/': {
+      id: '/juegos/'
+      path: '/juegos'
+      fullPath: '/juegos'
+      preLoaderRoute: typeof JuegosIndexImport
+      parentRoute: typeof rootRoute
+    }
+    '/sala/': {
+      id: '/sala/'
+      path: '/sala'
+      fullPath: '/sala'
+      preLoaderRoute: typeof SalaIndexImport
       parentRoute: typeof rootRoute
     }
   }
@@ -138,92 +334,204 @@ declare module '@tanstack/react-router' {
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cuenta': typeof CuentaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/progreso': typeof ProgresoRoute
+  '/rafaga': typeof RafagaRoute
+  '/ranking': typeof RankingRoute
+  '/recuperar': typeof RecuperarRoute
+  '/ronda': typeof RondaRoute
+  '/semana': typeof SemanaRoute
   '/signin': typeof SigninRoute
   '/challenges/aim-trainer': typeof ChallengesAimTrainerRoute
   '/challenges/reaction-time': typeof ChallengesReactionTimeRoute
   '/challenges/sequence-memory': typeof ChallengesSequenceMemoryRoute
   '/challenges/tic-tac-toe': typeof ChallengesTicTacToeRoute
   '/challenges/tic-tac-toe-infinite': typeof ChallengesTicTacToeInfiniteRoute
+  '/juegos/$slug': typeof JuegosSlugRoute
+  '/reto/$id': typeof RetoIdRoute
+  '/sala/$codigo': typeof SalaCodigoRoute
+  '/u/$nombre': typeof UNombreRoute
   '/challenges': typeof ChallengesIndexRoute
+  '/juegos': typeof JuegosIndexRoute
+  '/sala': typeof SalaIndexRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cuenta': typeof CuentaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/progreso': typeof ProgresoRoute
+  '/rafaga': typeof RafagaRoute
+  '/ranking': typeof RankingRoute
+  '/recuperar': typeof RecuperarRoute
+  '/ronda': typeof RondaRoute
+  '/semana': typeof SemanaRoute
   '/signin': typeof SigninRoute
   '/challenges/aim-trainer': typeof ChallengesAimTrainerRoute
   '/challenges/reaction-time': typeof ChallengesReactionTimeRoute
   '/challenges/sequence-memory': typeof ChallengesSequenceMemoryRoute
   '/challenges/tic-tac-toe': typeof ChallengesTicTacToeRoute
   '/challenges/tic-tac-toe-infinite': typeof ChallengesTicTacToeInfiniteRoute
+  '/juegos/$slug': typeof JuegosSlugRoute
+  '/reto/$id': typeof RetoIdRoute
+  '/sala/$codigo': typeof SalaCodigoRoute
+  '/u/$nombre': typeof UNombreRoute
   '/challenges': typeof ChallengesIndexRoute
+  '/juegos': typeof JuegosIndexRoute
+  '/sala': typeof SalaIndexRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
+  '/cuenta': typeof CuentaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/progreso': typeof ProgresoRoute
+  '/rafaga': typeof RafagaRoute
+  '/ranking': typeof RankingRoute
+  '/recuperar': typeof RecuperarRoute
+  '/ronda': typeof RondaRoute
+  '/semana': typeof SemanaRoute
   '/signin': typeof SigninRoute
   '/challenges/aim-trainer': typeof ChallengesAimTrainerRoute
   '/challenges/reaction-time': typeof ChallengesReactionTimeRoute
   '/challenges/sequence-memory': typeof ChallengesSequenceMemoryRoute
   '/challenges/tic-tac-toe': typeof ChallengesTicTacToeRoute
   '/challenges/tic-tac-toe-infinite': typeof ChallengesTicTacToeInfiniteRoute
+  '/juegos/$slug': typeof JuegosSlugRoute
+  '/reto/$id': typeof RetoIdRoute
+  '/sala/$codigo': typeof SalaCodigoRoute
+  '/u/$nombre': typeof UNombreRoute
   '/challenges/': typeof ChallengesIndexRoute
+  '/juegos/': typeof JuegosIndexRoute
+  '/sala/': typeof SalaIndexRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cuenta'
+    | '/privacidad'
+    | '/progreso'
+    | '/rafaga'
+    | '/ranking'
+    | '/recuperar'
+    | '/ronda'
+    | '/semana'
     | '/signin'
     | '/challenges/aim-trainer'
     | '/challenges/reaction-time'
     | '/challenges/sequence-memory'
     | '/challenges/tic-tac-toe'
     | '/challenges/tic-tac-toe-infinite'
+    | '/juegos/$slug'
+    | '/reto/$id'
+    | '/sala/$codigo'
+    | '/u/$nombre'
     | '/challenges'
+    | '/juegos'
+    | '/sala'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cuenta'
+    | '/privacidad'
+    | '/progreso'
+    | '/rafaga'
+    | '/ranking'
+    | '/recuperar'
+    | '/ronda'
+    | '/semana'
     | '/signin'
     | '/challenges/aim-trainer'
     | '/challenges/reaction-time'
     | '/challenges/sequence-memory'
     | '/challenges/tic-tac-toe'
     | '/challenges/tic-tac-toe-infinite'
+    | '/juegos/$slug'
+    | '/reto/$id'
+    | '/sala/$codigo'
+    | '/u/$nombre'
     | '/challenges'
+    | '/juegos'
+    | '/sala'
   id:
     | '__root__'
     | '/'
+    | '/cuenta'
+    | '/privacidad'
+    | '/progreso'
+    | '/rafaga'
+    | '/ranking'
+    | '/recuperar'
+    | '/ronda'
+    | '/semana'
     | '/signin'
     | '/challenges/aim-trainer'
     | '/challenges/reaction-time'
     | '/challenges/sequence-memory'
     | '/challenges/tic-tac-toe'
     | '/challenges/tic-tac-toe-infinite'
+    | '/juegos/$slug'
+    | '/reto/$id'
+    | '/sala/$codigo'
+    | '/u/$nombre'
     | '/challenges/'
+    | '/juegos/'
+    | '/sala/'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CuentaRoute: typeof CuentaRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  ProgresoRoute: typeof ProgresoRoute
+  RafagaRoute: typeof RafagaRoute
+  RankingRoute: typeof RankingRoute
+  RecuperarRoute: typeof RecuperarRoute
+  RondaRoute: typeof RondaRoute
+  SemanaRoute: typeof SemanaRoute
   SigninRoute: typeof SigninRoute
   ChallengesAimTrainerRoute: typeof ChallengesAimTrainerRoute
   ChallengesReactionTimeRoute: typeof ChallengesReactionTimeRoute
   ChallengesSequenceMemoryRoute: typeof ChallengesSequenceMemoryRoute
   ChallengesTicTacToeRoute: typeof ChallengesTicTacToeRoute
   ChallengesTicTacToeInfiniteRoute: typeof ChallengesTicTacToeInfiniteRoute
+  JuegosSlugRoute: typeof JuegosSlugRoute
+  RetoIdRoute: typeof RetoIdRoute
+  SalaCodigoRoute: typeof SalaCodigoRoute
+  UNombreRoute: typeof UNombreRoute
   ChallengesIndexRoute: typeof ChallengesIndexRoute
+  JuegosIndexRoute: typeof JuegosIndexRoute
+  SalaIndexRoute: typeof SalaIndexRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CuentaRoute: CuentaRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  ProgresoRoute: ProgresoRoute,
+  RafagaRoute: RafagaRoute,
+  RankingRoute: RankingRoute,
+  RecuperarRoute: RecuperarRoute,
+  RondaRoute: RondaRoute,
+  SemanaRoute: SemanaRoute,
   SigninRoute: SigninRoute,
   ChallengesAimTrainerRoute: ChallengesAimTrainerRoute,
   ChallengesReactionTimeRoute: ChallengesReactionTimeRoute,
   ChallengesSequenceMemoryRoute: ChallengesSequenceMemoryRoute,
   ChallengesTicTacToeRoute: ChallengesTicTacToeRoute,
   ChallengesTicTacToeInfiniteRoute: ChallengesTicTacToeInfiniteRoute,
+  JuegosSlugRoute: JuegosSlugRoute,
+  RetoIdRoute: RetoIdRoute,
+  SalaCodigoRoute: SalaCodigoRoute,
+  UNombreRoute: UNombreRoute,
   ChallengesIndexRoute: ChallengesIndexRoute,
+  JuegosIndexRoute: JuegosIndexRoute,
+  SalaIndexRoute: SalaIndexRoute,
 }
 
 export const routeTree = rootRoute
@@ -237,17 +545,55 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
+        "/cuenta",
+        "/privacidad",
+        "/progreso",
+        "/rafaga",
+        "/ranking",
+        "/recuperar",
+        "/ronda",
+        "/semana",
         "/signin",
         "/challenges/aim-trainer",
         "/challenges/reaction-time",
         "/challenges/sequence-memory",
         "/challenges/tic-tac-toe",
         "/challenges/tic-tac-toe-infinite",
-        "/challenges/"
+        "/juegos/$slug",
+        "/reto/$id",
+        "/sala/$codigo",
+        "/u/$nombre",
+        "/challenges/",
+        "/juegos/",
+        "/sala/"
       ]
     },
     "/": {
       "filePath": "index.tsx"
+    },
+    "/cuenta": {
+      "filePath": "cuenta.tsx"
+    },
+    "/privacidad": {
+      "filePath": "privacidad.tsx"
+    },
+    "/progreso": {
+      "filePath": "progreso.tsx"
+    },
+    "/rafaga": {
+      "filePath": "rafaga.tsx"
+    },
+    "/ranking": {
+      "filePath": "ranking.tsx"
+    },
+    "/recuperar": {
+      "filePath": "recuperar.tsx"
+    },
+    "/ronda": {
+      "filePath": "ronda.tsx"
+    },
+    "/semana": {
+      "filePath": "semana.tsx"
     },
     "/signin": {
       "filePath": "signin.tsx"
@@ -267,8 +613,26 @@ export const routeTree = rootRoute
     "/challenges/tic-tac-toe-infinite": {
       "filePath": "challenges/tic-tac-toe-infinite.tsx"
     },
+    "/juegos/$slug": {
+      "filePath": "juegos/$slug.tsx"
+    },
+    "/reto/$id": {
+      "filePath": "reto/$id.tsx"
+    },
+    "/sala/$codigo": {
+      "filePath": "sala/$codigo.tsx"
+    },
+    "/u/$nombre": {
+      "filePath": "u/$nombre.tsx"
+    },
     "/challenges/": {
       "filePath": "challenges/index.tsx"
+    },
+    "/juegos/": {
+      "filePath": "juegos/index.tsx"
+    },
+    "/sala/": {
+      "filePath": "sala/index.tsx"
     }
   }
 }

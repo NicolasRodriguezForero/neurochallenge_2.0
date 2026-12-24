@@ -1,41 +1,69 @@
-# NeuroChallenge: Comprehensive Platform for Cognitive and Sensory Challenges
+# NeuroChallenge
 
-## General Description:
+24 juegos cortos de reflejos, memoria, atención, coordinación y estrategia, con una ronda nueva cada día.
+Sitio: https://neuro-challenge.online
 
-NeuroChallenge is an interactive platform designed to evaluate, train, and enhance various cognitive, sensory, and motor skills through a wide range of scientifically designed challenges. Unlike similar platforms, such as Human Benchmark, it offers a greater diversity of tests, customization options, and a global competitive system.
+**Stack:** React 19, TypeScript, Vite, TanStack Router y Tailwind 4 · FastAPI, SQLAlchemy y PostgreSQL 15 · Docker.
 
-### Key Features:
+## Estructura
 
-- **Variety of Challenges**: Over 30 challenges divided into categories such as memory, logic, attention, reflexes, peripheral vision, verbal reasoning, and coordination.
-- **Progressive Mode**: Unlock levels and increase difficulty based on performance.
-- **User System**: Create accounts with usernames, personalized avatars, and individual statistics.
-- **Global and Regional Rankings**: Real-time updated leaderboards to compare performance with other users worldwide.
-- **Progress Dashboard**: Detailed history of results, performance curves, and personalized improvement suggestions.
-- **Multiplayer Challenge Mode**: Live competitions against other users.
+```text
+backend/            API (app/), migraciones (alembic/) y pruebas (tests/)
+frontend/           interfaz web (src/)
+docs/sistema/       cómo funciona hoy
+docs/features/      una carpeta por feature: ficha, spec, plan y ejecución
+docs/decisiones/    un ADR por decisión
+docs/archivo/       documentos superados, no son fuente
+```
 
-### Suggested Technologies:
+## Levantar todo
 
-- **Frontend**: React.js
-- **Backend**: FastAPI
-- **Database**: PostgreSQL
-- **Authentication**: OAuth2
-- **Avatar Storage**: Avatar's API
-
-### Project Objective:
-
-To create a digital tool that not only measures cognitive skills in a fun way but also develops these skills through repetition, competitive gameplay, and constant feedback in a motivating and customizable environment.
-
-## Environment
+Requisitos: Docker, Node 20 o superior y Python 3.11 o superior.
 
 ```sh
-# PostgreSQL Configuration
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-POSTGRES_DB=neurochallenge
-POSTGRES_PORT=5432
-
-# FastAPI Backend Configuration
-API_PORT=8000
-SECRET_KEY=mysupersecretapikey
-ENVIRONMENT=development
+cp .env.example .env   # y cambiar SECRET_KEY
+docker compose up -d --build
 ```
+
+| Servicio | URL |
+| --- | --- |
+| Web | http://localhost |
+| API (documentación interactiva) | http://localhost:8000/docs |
+| Adminer | http://localhost:8080 |
+
+Para apagarlo: `docker compose down`. Con `-v` también se borra la base, con cuentas y partidas.
+
+Para editar el frontend con recarga en caliente, con Docker arriba (Vite reenvía `/api` a `localhost:8000`):
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+## Pruebas
+
+```sh
+# Frontend
+cd frontend
+npm run lint && npm test && npm run build
+```
+
+```sh
+# Backend: base desechable en el puerto 5433
+docker compose --profile test up -d db-test
+cd backend
+python -m venv .venv
+.venv/Scripts/pip install -r requirements-dev.txt   # macOS y Linux: .venv/bin/pip
+.venv/Scripts/ruff check .
+.venv/Scripts/python -m pytest
+```
+
+La CI corre lo mismo en cada PR.
+
+## Más
+
+- [Arquitectura](docs/sistema/arquitectura.md)
+- [Despliegue](docs/sistema/despliegue.md)
+- [Estado actual y fallos conocidos](docs/sistema/estado-actual.md)
+- [Reglas para agentes](CLAUDE.md) y [flujos repetibles](skills.md)

@@ -1,1 +1,14 @@
+# Entorno
 .env
+.env.*
+!.env.example
+
+# Temporales de trabajo
+worktrees/
+volcados/
+capturas/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.idea/
