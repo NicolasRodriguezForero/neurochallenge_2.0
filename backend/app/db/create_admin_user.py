@@ -1,47 +1,32 @@
-import time
-from app.models.user import User
+"""Crea la primera cuenta de administración.
+
+Uso: ADMIN_EMAIL=... ADMIN_PASSWORD=... python -m app.db.create_admin_user
+"""
+
+import os
+import sys
+
 from app.config.security import get_password_hash
+from app.db.session import SessionLocal
+from app.models import User
 
 
-attempts = 3
+def main() -> None:
+    email = os.getenv("ADMIN_EMAIL", "").lower()
+    password = os.getenv("ADMIN_PASSWORD", "")
+    if not email or len(password) < 12:
+        sys.exit("Define ADMIN_EMAIL y ADMIN_PASSWORD (12 caracteres o más)")
+    with SessionLocal() as db:
+        if db.query(User).filter(User.is_superuser.is_(True)).first():
+            print("Ya existe una cuenta de administración.")
+            return
+        db.add(User(
+            username=os.getenv("ADMIN_USERNAME", "admin"), email=email,
+            password=get_password_hash(password), is_superuser=True, correo_verificado=True,
+        ))
+        db.commit()
+        print("Cuenta de administración creada.")
 
-while attempts > 0:
-    
-    try: 
-        from app.db.session import SessionLocal
-        session = SessionLocal()
-        
-        admin_user = session.query(User).filter(User.is_superuser == True).first()
 
-        if not admin_user:
-            
-            print("Creating first admin user...")
-            
-            admin_password = get_password_hash("admin")
-            
-            user_db = User(
-                username="admin",
-                email="admin@admin.com",
-                password=admin_password,
-                is_superuser=True
-            )
-            
-            session.add(user_db)
-            session.commit()
-            session.refresh(user_db)
-            
-            print("Admin user created successfully.")
-            
-            break
-        
-        else:
-            print("Admin user already exists.")
-
-    except:
-        print("Error creating admin user.")
-        
-    attempts -= 1
-    
-    if attempts > 0:
-        print(f"Retrying in 5 seconds... {attempts} attempts left.")
-        time.sleep(5)
+if __name__ == "__main__":
+    main()

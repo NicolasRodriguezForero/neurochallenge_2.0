@@ -1,9 +1,7 @@
 .venv
 __pycache__
 *.py[cod]
-*.pyo
-*.pyd
 *.db
 *.sqlite3
-
-.dockerignore
+.pytest_cache
+.ruff_cache

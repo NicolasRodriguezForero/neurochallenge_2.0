@@ -14,7 +14,7 @@ from app.config.environment import DATABASE_URL
 # Importar Base para el target_metadata
 from app.db.session import Base
 # Importar todos los modelos para asegurar que SQLAlchemy los registre
-from app.models import User, Challenge, Result, Detail, Game
+import app.models
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -22,12 +22,13 @@ config = context.config
 
 # Sobrescribir la URL de la base de datos con la variable de entorno
 if DATABASE_URL:
-    config.set_main_option("sqlalchemy.url", DATABASE_URL)
+    # Alembic interpreta %: una contraseña con ese signo rompería la lectura
+    config.set_main_option("sqlalchemy.url", DATABASE_URL.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
 if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 # add your model's MetaData object here
 # for 'autogenerate' support
