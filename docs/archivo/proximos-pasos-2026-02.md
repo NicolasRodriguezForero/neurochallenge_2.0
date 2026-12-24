@@ -1,3 +1,5 @@
+> **Superado el 2026-12-24.** Reemplazado por [estado actual](../sistema/estado-actual.md). No usar como fuente.
+
 # NeuroChallenge 2.0 -- Next Steps
 
 This document describes the current state of the application, what is working, what is broken, what is missing, and provides a detailed implementation plan for a future agent to execute.

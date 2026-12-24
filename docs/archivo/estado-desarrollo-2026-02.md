@@ -1,3 +1,5 @@
+> **Superado el 2026-12-24.** Reemplazado por [estado actual](../sistema/estado-actual.md). No usar como fuente.
+
 # NeuroChallenge - Estado del Desarrollo y Plan de Acción
 
 ## 📋 Resumen del Proyecto
