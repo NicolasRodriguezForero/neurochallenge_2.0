@@ -4,9 +4,9 @@ Qué funciona, qué falla y qué falta, verificado contra el código.
 
 Actualizado: 2026-12-24
 
-**El sitio publicado sigue en la versión anterior.** La API y la base ya están en Railway, pero la web publicada todavía no las usa: hoy no se guarda ninguna cuenta. Ver [despliegue](despliegue.md).
+La versión nueva está publicada en https://neuro-challenge.online. Se comprobó allí registro, sesión, partida, ranking y un duelo entre dos conexiones.
 
-## Funciona en local y en las imágenes de producción
+## Funciona
 
 - 24 juegos, ronda diaria, Ráfaga con 15 microjuegos, reto de la semana, reto por enlace con fantasma, salas y duelos.
 - Registro, entrada, recuperación de contraseña, borrar la cuenta y progreso sin cuenta que pasa a la cuenta.
@@ -26,6 +26,6 @@ Actualizado: 2026-12-24
 
 ## Pendiente
 
-- **Carga de la portada:** la meta es menos de 2,5 s en 4G. Las mediciones locales dieron entre 2,4 y 3,9 s, con el equipo ocupado. Hay que medir en el sitio publicado.
+- **Carga de la portada:** la meta es menos de 2,5 s en 4G lenta. Medida en el sitio el 2026-12-24, dio 3,4 y 4,2 s.
 - **Rankings:** antes de dar premios hace falta revisar las marcas a mano.
 - **Trazo, Pulso y Órbita** dependen de la vista o del ritmo: no tienen versión para lector de pantalla.

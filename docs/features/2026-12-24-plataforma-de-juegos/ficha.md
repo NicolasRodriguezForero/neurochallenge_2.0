@@ -1,5 +1,5 @@
 ---
-estado: construida, sin publicar
+estado: publicada
 fecha: 2026-12-24
 toca: backend, frontend
 ---
