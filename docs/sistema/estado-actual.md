@@ -4,7 +4,7 @@ Qué funciona, qué falla y qué falta, verificado contra el código.
 
 Actualizado: 2026-12-24
 
-**El sitio publicado sigue en la versión anterior.** En Railway solo existe el servicio `frontend`: no hay API ni base de datos, así que hoy no se guarda ninguna cuenta. Ver [despliegue](despliegue.md).
+**El sitio publicado sigue en la versión anterior.** La API y la base ya están en Railway, pero la web publicada todavía no las usa: hoy no se guarda ninguna cuenta. Ver [despliegue](despliegue.md).
 
 ## Funciona en local y en las imágenes de producción
 

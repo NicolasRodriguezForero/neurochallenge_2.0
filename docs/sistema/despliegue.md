@@ -2,7 +2,7 @@
 
 Dónde está publicado el sitio y cómo subir la versión nueva.
 
-Actualizado: 2026-12-24. **La versión nueva aún no se ha publicado:** los pasos se probaron con las mismas imágenes en local.
+Actualizado: 2026-12-24. **La web nueva aún no se ha publicado.** La API y la base ya funcionan, sin acceso público.
 
 ## Qué hay hoy
 
@@ -11,32 +11,31 @@ Revisado el 2026-12-24 en Railway, proyecto `Neurochallenge`, entorno `productio
 | Pieza | Estado |
 | --- | --- |
 | Servicio `frontend` | Activo. Rama `main`, carpeta `/frontend`, `Dockerfile.production`. Se duerme sin visitas |
-| API | No existe |
-| Base de datos, volúmenes y buckets | No existen |
+| Servicio `api` | Activo. Rama `mejoras/organizar-proyecto`, carpeta `/backend`, `Dockerfile.production`. Sin dominio público |
+| Servicio `Postgres` | Activo. PostgreSQL 18, con volumen y sin acceso público |
+| Buckets | No hay ni hacen falta: el sitio no guarda archivos. La huella se dibuja en el navegador |
 | Dominio `neuro-challenge.online` | Cloudflare delante, apunta a `frontend`, puerto 80 |
 
-En febrero de 2026 Railway publicó los commits de `main`. Hay que contar con que **unir una PR a `main` publica la web**. Por eso la API y la base van primero.
+`frontend` sigue la rama `main`: **unir una PR a `main` publica la web**. `api` sigue su propia rama: subir cambios a ella la vuelve a publicar.
 
-## Qué hace falta
+## Cómo se conecta
 
 ```mermaid
 flowchart LR
     V[Visitante] --> C[Cloudflare]
-    C --> F[frontend: ya existe]
-    F -->|red interna| A[api: crear]
-    A --> P[(Postgres: crear)]
+    C --> F[frontend]
+    F -->|red interna| A[api]
+    A --> P[(Postgres)]
 ```
 
-No hacen falta buckets: el sitio no guarda archivos. La huella se dibuja en el navegador.
+## Lo que falta
 
-## Orden
+Hecho el 2026-12-24: rama subida, base creada, API creada y probada desde dentro (registro, sesión, partida y borrar la cuenta).
 
-1. **Subir la rama** `mejoras/organizar-proyecto`, sin unirla.
-2. **Crear Postgres** en el mismo proyecto, con copias de seguridad si el plan las incluye.
-3. **Crear el servicio `api`** desde esa rama, con las variables de abajo. Sin dominio público y con una sola instancia.
-4. **Definir `API_URL`** en `frontend`: `http://api.railway.internal:8000`. La web vieja la ignora.
-5. **Unir la PR a `main`.** Railway publica la web nueva.
-6. **Pasar `api` a la rama `main`** y revisar la lista del final.
+1. **Definir `API_URL`** en `frontend`: `http://api.railway.internal:8000`. La web vieja la ignora.
+2. **Unir la PR a `main`.** Railway publica la web nueva.
+3. **Pasar `api` a la rama `main`** y revisar la lista del final.
+4. **Copias de la base:** no están configuradas. Decidirlo antes de anunciar el sitio.
 
 ### Variables de `api`
 
