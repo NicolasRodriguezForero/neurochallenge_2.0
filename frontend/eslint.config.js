@@ -25,4 +25,9 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // Un microjuego exporta su contrato, no solo el componente
+    files: ['src/juegos/*/Micro.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 )

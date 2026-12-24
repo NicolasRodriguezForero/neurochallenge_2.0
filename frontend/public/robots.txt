@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /api/
+Disallow: /r/
+Disallow: /reto/
+Disallow: /sala/
+
+Sitemap: https://neuro-challenge.online/sitemap.xml
