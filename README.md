@@ -10,6 +10,7 @@ Sitio: https://neuro-challenge.online
 ```text
 backend/            API (app/), migraciones (alembic/) y pruebas (tests/)
 frontend/           interfaz web (src/)
+copias/             copia nocturna de la base
 docs/sistema/       cómo funciona hoy
 docs/features/      una carpeta por feature: ficha, spec, plan y ejecución
 docs/decisiones/    un ADR por decisión

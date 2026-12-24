@@ -12,3 +12,6 @@ capturas/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Copias de la base
+*.dump

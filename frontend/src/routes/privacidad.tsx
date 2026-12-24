@@ -13,6 +13,7 @@ function Privacidad() {
     t("Contamos cuántas personas juegan por primera vez y cuántas vuelven, sin saber quiénes son.", "We count how many people play for the first time and how many come back, without knowing who they are."),
     t("Si compartes un reto, quien tenga el enlace ve el nombre que escribiste y tu marca.", "If you share a challenge, anyone with the link sees the name you typed and your mark."),
     t("Puedes borrar tu cuenta y tus partidas desde la página de tu cuenta.", "You can delete your account and your games from your account page."),
+    t("Las copias de seguridad de la base se borran solas a los 60 días como máximo, también lo que ya hayas borrado.", "Database backups are deleted automatically within 60 days, including anything you have already deleted."),
   ];
   return (
     <section className="vista estrecha">

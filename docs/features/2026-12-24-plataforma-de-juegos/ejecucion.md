@@ -1,12 +1,12 @@
 # Ejecución: plataforma de juegos
 
-Construida el 2026-12-24 en local. Sin publicar.
+Construida y publicada el 2026-12-24.
 
 ## Qué se hizo de cada entrega
 
 | Entrega | Hecho | Falta |
 | --- | --- | --- |
-| 1. Base sana | Todo el código | Publicar, cuenta de correo |
+| 1. Base sana | Todo el código | Cuenta de correo |
 | 2. Cara nueva y motor | Todo | |
 | 3. Ronda diaria | Todo el código | Cliente de Google |
 | 4. Espectáculo | Todo | Medir 60 cuadros por segundo en un teléfono real |

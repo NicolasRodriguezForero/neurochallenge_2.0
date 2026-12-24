@@ -2,7 +2,7 @@
 
 Dónde está publicado el sitio y cómo subir la versión nueva.
 
-Actualizado: 2026-12-24. **La web nueva aún no se ha publicado.** La API y la base ya funcionan, sin acceso público.
+Actualizado: 2026-12-24. La versión nueva está publicada desde ese día.
 
 ## Qué hay hoy
 
@@ -11,12 +11,13 @@ Revisado el 2026-12-24 en Railway, proyecto `Neurochallenge`, entorno `productio
 | Pieza | Estado |
 | --- | --- |
 | Servicio `frontend` | Activo. Rama `main`, carpeta `/frontend`, `Dockerfile.production`. Se duerme sin visitas |
-| Servicio `api` | Activo. Rama `mejoras/organizar-proyecto`, carpeta `/backend`, `Dockerfile.production`. Sin dominio público |
+| Servicio `api` | Activo. Rama `main`, carpeta `/backend`, `Dockerfile.production`. Sin dominio público |
 | Servicio `Postgres` | Activo. PostgreSQL 18, con volumen y sin acceso público |
-| Buckets | No hay ni hacen falta: el sitio no guarda archivos. La huella se dibuja en el navegador |
+| Servicio `copias` | Copia nocturna de la base. Rama `mejoras/copias-de-la-base` hasta unirla, carpeta `/copias` |
+| Bucket `respaldos` | Privado. Solo guarda las copias |
 | Dominio `neuro-challenge.online` | Cloudflare delante, apunta a `frontend`, puerto 80 |
 
-`frontend` sigue la rama `main`: **unir una PR a `main` publica la web**. `api` sigue su propia rama: subir cambios a ella la vuelve a publicar.
+Los dos servicios siguen `main`: **unir una PR publica la web y la API**. `frontend` llega a la API por `API_URL`, en la red interna.
 
 ## Cómo se conecta
 
@@ -30,12 +31,8 @@ flowchart LR
 
 ## Lo que falta
 
-Hecho el 2026-12-24: rama subida, base creada, API creada y probada desde dentro (registro, sesión, partida y borrar la cuenta).
-
-1. **Definir `API_URL`** en `frontend`: `http://api.railway.internal:8000`. La web vieja la ignora.
-2. **Unir la PR a `main`.** Railway publica la web nueva.
-3. **Pasar `api` a la rama `main`** y revisar la lista del final.
-4. **Copias de la base:** no están configuradas. Decidirlo antes de anunciar el sitio.
+- **Correo:** sin `RESEND_API_KEY` y `CORREO_REMITENTE` no se pueden recuperar contraseñas.
+- **Analítica de Cloudflare:** su código llega con la página, pero la política de contenido lo bloquea. Apagarla en Cloudflare o permitirla y contarlo en la página de privacidad.
 
 ### Variables de `api`
 
@@ -61,6 +58,36 @@ Al arrancar aplica las migraciones.
 3. Pedir una contraseña nueva y abrir el enlace del correo.
 4. Abrir una sala desde dos teléfonos con redes distintas.
 5. Compartir un reto por WhatsApp y ver la vista previa.
+
+## Copias de la base
+
+**Automáticas.** El servicio `copias` corre cada día a las 3 a. m. de Colombia (`0 8 * * *` UTC), guarda la base en el bucket privado `respaldos` y se apaga. Su código está en `copias/`. Las copias propias de Railway exigen el plan Pro.
+
+| Carpeta | Cuándo | Se guarda |
+| --- | --- | --- |
+| `diaria/` | Cada día | 14 días |
+| `semanal/` | Domingos | 59 días |
+
+El bucket borra solo lo viejo. La página de privacidad promete 60 días como máximo: si se cambia un plazo, se cambia allá también.
+
+**Revisar cada mes** que la última ejecución de `copias` terminó bien y que el archivo más nuevo del bucket es de hoy. Si falla, nadie avisa.
+
+**Restaurar.** Bajar el archivo con las credenciales del bucket (`railway bucket credentials -b respaldos`) y correr, desde PostgreSQL 18:
+
+```sh
+pg_restore --no-owner --exit-on-error -d <base-nueva> neurochallenge-AAAA-MM-DDTHHMM.dump
+```
+
+Siempre en una base nueva; después se apunta `DATABASE_URL` de `api` a ella. Se probó el 2026-12-24 con una copia bajada del bucket.
+
+**A mano, fuera de Railway.** Conviene antes de una migración delicada. En Git Bash, con el proyecto enlazado (`railway link`):
+
+```sh
+railway ssh -s Postgres 'sh -c "echo INICIO; pg_dump -Fc -U $POSTGRES_USER -d $POSTGRES_DB | base64; echo FIN"' </dev/null \
+  | tr -d '\r' | sed -n '/^INICIO/,/^FIN/p' | grep -vE '^(INICIO|FIN)' | base64 -d > neurochallenge.dump
+```
+
+El archivo lleva correos de personas: no va al repositorio ni a carpetas compartidas.
 
 ## Volver atrás
 
