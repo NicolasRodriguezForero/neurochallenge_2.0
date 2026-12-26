@@ -22,7 +22,7 @@ function sinConexion(): Plugin {
         type: "asset",
         fileName: "sw.js",
         source: `const CACHE = "nc-${version}";
-const ARCHIVOS = ${JSON.stringify(["/", "/icono.svg", "/manifest.webmanifest", ...archivos])};
+const ARCHIVOS = ${JSON.stringify(["/", "/favicon.svg?v=2", "/manifest.webmanifest", ...archivos])};
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((claves) => Promise.all(claves.filter((k) => k.startsWith("nc-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
