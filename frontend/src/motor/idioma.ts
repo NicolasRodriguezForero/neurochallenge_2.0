@@ -9,8 +9,8 @@ const oyentes = new Set<() => void>();
 function inicial(): Idioma {
   if (typeof localStorage === "undefined") return "es";
   const guardado = localStorage.getItem(CLAVE);
-  if (guardado === "es" || guardado === "en") return guardado;
-  return navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
+  // Siempre empieza en español; el inglés solo si la persona lo eligió antes
+  return guardado === "en" ? "en" : "es";
 }
 
 let idioma: Idioma = inicial();

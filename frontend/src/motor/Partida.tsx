@@ -4,7 +4,6 @@ import { deJuego, partidas, type Modo } from "@/progreso/partidas";
 import { colorDe, precargar, VARIANTES } from "./catalogo";
 import { Cierre } from "./Cierre";
 import { Dibujo } from "./Dibujo";
-import { alTocar } from "./entrada";
 import { pedirFirma, vigente, type Firma } from "./firma";
 import { guardar } from "./guardar";
 import { t } from "./idioma";
@@ -31,8 +30,6 @@ interface Props {
   fecha?: string;
   variante?: Variante;
   reto?: Reto;
-  /** En la portada el fondo es oscuro y no hay catálogo detrás. */
-  portada?: boolean;
   /** Botones propios del cierre, en lugar de repetir. */
   siguiente?: React.ReactNode;
 }
@@ -45,7 +42,7 @@ interface Hecho {
 }
 
 /** Una partida completa: invitación, juego y resultado. */
-export function Partida({ juego, modo = "practica", fecha, variante, reto, portada, siguiente }: Props) {
+export function Partida({ juego, modo = "practica", fecha, variante, reto, siguiente }: Props) {
   const { user } = useAuth();
   const [fase, setFase] = useState<"inicio" | "jugando" | "fin">("inicio");
   const [semilla, setSemilla] = useState("");
@@ -145,25 +142,24 @@ export function Partida({ juego, modo = "practica", fecha, variante, reto, porta
     );
   }
 
-  const esDisco = portada && juego.slug === "reaccion";
+  // Solo el botón empieza: si bastara con tocar la lámina, desplazarse en el teléfono abriría el juego
   return (
-    <button
-      className="escenario"
-      style={{ "--color": color } as React.CSSProperties}
-      {...alTocar(empezar)}
-    >
-      <span className={`lamina ${portada ? "" : "color"}`}>
-        {esDisco ? <span className="disco" /> : <Dibujo slug={juego.slug} />}
-        {portada ? <h1>{t(juego.gancho)}</h1> : <h2 className="gancho">{t(juego.gancho)}</h2>}
-        <span className="pie">
-          <span>
+    <div className="escenario" style={{ "--color": color } as React.CSSProperties}>
+      <div className="lamina color">
+        <Dibujo slug={juego.slug} />
+        <div>
+          <p className="etiqueta">{t(juego.nombre)}</p>
+          <h2 className="gancho">{t(juego.gancho)}</h2>
+        </div>
+        <div className="pie">
+          <div>
             <p>{t(juego.accion)}</p>
             {variante && <p><strong>{t(VARIANTES[variante].regla)}</strong></p>}
             {reto && <p><strong>{t(`${reto.nombre} hizo ${marca(juego, reto.valor)}.`, `${reto.nombre} got ${marca(juego, reto.valor)}.`)}</strong></p>}
-          </span>
-          <strong>{t("Toca para empezar", "Tap to start")}</strong>
-        </span>
-      </span>
-    </button>
+          </div>
+          <button className="boton oscuro" onClick={empezar}>{t("Empezar", "Start")}</button>
+        </div>
+      </div>
+    </div>
   );
 }

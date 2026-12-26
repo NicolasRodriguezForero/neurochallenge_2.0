@@ -6,6 +6,7 @@ export const Route = createFileRoute("/privacidad")({ component: Privacidad });
 /* Describe lo que el código hace hoy. Si cambia lo que se guarda, cambia esta página. */
 function Privacidad() {
   const puntos = [
+    t("Los desafíos son para divertirse. No son una prueba médica ni un diagnóstico.", "The challenges are for fun. They are not a medical test or a diagnosis."),
     t("Sin cuenta, tus partidas se guardan en este navegador. Al servidor llega el resultado, sin tu nombre.", "Without an account, your games are kept in this browser. The server gets the result, without your name."),
     t("Con cuenta guardamos tu nombre de jugador, tu correo, tu contraseña cifrada y tus partidas.", "With an account we store your player name, your email, your hashed password and your games."),
     t("Tu nombre de jugador aparece en los rankings. Tu perfil es privado hasta que lo hagas público.", "Your player name appears in rankings. Your profile is private until you make it public."),

@@ -87,20 +87,18 @@ export function Rafaga() {
   }
 
   return (
-    <button className="escenario rafaga-inicio" disabled={!micros} onClick={empezar}>
-      <span className="lamina">
+    <div className="escenario rafaga-inicio">
+      <div className="lamina">
         <span className="franjas" aria-hidden="true"><i /><i /><i /><i /><i /></span>
         <h1>{t("Cinco segundos. Tres vidas.", "Five seconds. Three lives.")}</h1>
-        <span className="pie">
+        <div className="pie">
           <p>{t(`${micros?.length ?? 15} microjuegos encadenados, cada vez más rápido. ¿Cuántos seguidos?`, `${micros?.length ?? 15} micro games in a row, faster every time. How many can you chain?`)}</p>
-          <strong>
-            {fallo
-              ? t("No se pudo descargar. Recarga la página.", "Couldn't load. Refresh the page.")
-              : micros ? t("Toca para empezar", "Tap to start") : t("Preparando", "Getting ready")}
-          </strong>
-        </span>
-      </span>
-    </button>
+          {fallo
+            ? <strong>{t("No se pudo descargar. Recarga la página.", "Couldn't load. Refresh the page.")}</strong>
+            : <button className="boton ya" disabled={!micros} onClick={empezar}>{micros ? t("Empezar", "Start") : t("Preparando", "Getting ready")}</button>}
+        </div>
+      </div>
+    </div>
   );
 }
 

@@ -1,7 +1,7 @@
 {
   "name": "NeuroChallenge",
   "short_name": "Neuro",
-  "description": "24 juegos cortos y una ronda nueva cada día.",
+  "description": "24 desafíos mentales y una ronda nueva cada día.",
   "lang": "es",
   "start_url": "/",
   "display": "standalone",

@@ -2,7 +2,7 @@
 
 Qué funciona, qué falla y qué falta, verificado contra el código.
 
-Actualizado: 2026-12-24
+Actualizado: 2026-12-26
 
 La versión nueva está publicada en https://neuro-challenge.online. Se comprobó allí registro, sesión, partida, ranking y un duelo entre dos conexiones.
 
@@ -11,7 +11,8 @@ La versión nueva está publicada en https://neuro-challenge.online. Se comprob�
 - 24 juegos, ronda diaria, Ráfaga con 15 microjuegos, reto de la semana, reto por enlace con fantasma, salas y duelos.
 - Registro, entrada, recuperación de contraseña, borrar la cuenta y progreso sin cuenta que pasa a la cuenta.
 - Racha con día de gracia, niveles, 30 logros, 5 temas, huella para compartir, rankings y perfiles.
-- Español e inglés, sonido, vibración, menos movimiento e instalación con práctica sin conexión.
+- Portada que explica el sitio, con una demostración. Los juegos solo empiezan con el botón «Empezar».
+- Español al abrir e inglés si se elige, sonido, vibración, menos movimiento e instalación con práctica sin conexión.
 - Migración desde una base creada con el código anterior.
 
 ## Sin probar

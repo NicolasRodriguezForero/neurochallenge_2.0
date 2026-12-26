@@ -4,6 +4,7 @@
   border-radius: var(--radio); background: var(--superficie); overflow: hidden;
   touch-action: manipulation; user-select: none; -webkit-user-select: none;
 }
+main > .escenario { margin-top: 16px; }
 .escenario > .capa { position: absolute; inset: 0; }
 .escenario .espejo { transform: scaleX(-1); }
 
@@ -20,10 +21,7 @@
 .lamina > .dibujo { position: absolute; right: clamp(-10px, 3vw, 56px); bottom: clamp(90px, 12vw, 56px); width: clamp(150px, 32vw, 330px); height: auto; }
 @media (max-width: 760px) { .lamina > .dibujo { right: 16px; bottom: 150px; width: 44vw; } }
 
-/* Portada: el disco cambia de espera a ya */
-.disco { position: absolute !important; right: -6%; bottom: -46%; height: 104%; aspect-ratio: 1; border-radius: 50%; background: var(--espera); animation: disco 5s steps(1) infinite; }
-@keyframes disco { 0% { background: var(--espera); } 64% { background: var(--ya); } }
-@media (max-width: 760px) { .disco { height: auto; width: 62%; right: -24%; bottom: 27%; } }
+.lamina .etiqueta { font: 700 1.1rem/1 var(--titulos); margin-bottom: 14px; }
 
 .marcador { position: absolute; left: 24px; top: 18px; z-index: 3; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
 .marcador.rival { left: auto; right: 24px; color: var(--suave); }
