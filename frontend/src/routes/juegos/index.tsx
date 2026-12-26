@@ -16,7 +16,7 @@ function Catalogo() {
         const suyos = juegos.filter((j) => j.familia === familia);
         if (!suyos.length) return null;
         return (
-          <section key={familia} className="familia">
+          <section key={familia} id={familia} className="familia">
             <h2>{t(FAMILIAS[familia].nombre)}</h2>
             <div className="tarjetas">{suyos.map((j) => <TarjetaJuego key={j.slug} juego={j} />)}</div>
           </section>

@@ -86,6 +86,8 @@
 .boton:active { transform: translateY(2px); }
 .boton:disabled { opacity: 0.5; }
 .boton.sec { background: none; color: var(--texto); box-shadow: inset 0 0 0 1px var(--linea); }
+.boton.ya { background: var(--ya); color: var(--oscuro); }
+.boton.oscuro { background: var(--oscuro); color: var(--texto); }
 .boton.peligro { background: none; color: var(--espera); box-shadow: inset 0 0 0 1px var(--espera); }
 .boton.liso { background: none; color: var(--suave); padding: 0 10px; }
 .boton.liso:hover { color: var(--texto); }

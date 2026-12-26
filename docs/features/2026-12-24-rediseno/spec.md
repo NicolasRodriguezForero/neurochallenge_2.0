@@ -31,7 +31,7 @@ Idea: **el color es el estímulo**. Verde significa "actúa" y coral significa "
 
 - Fondo `#050A0F`, superficies `#0D1520`, verde `#00FF87`, cian `#00CFFF`, coral `#FF6B5E` y ámbar `#FFC24B`. Colores planos: sin degradados, brillos ni vidrio.
 - Plus Jakarta Sans en títulos y resultados, Inter en texto.
-- La portada es el juego de reacción. Se juega sin cuenta, en el primer toque.
+- La portada es el juego de reacción. Se juega sin cuenta, en el primer toque. **Superado** por la [portada del 2026-12-26](../2026-12-26-portada/spec.md).
 - Cada reto se presenta con su propio estímulo en movimiento, no con un icono.
 - Animación solo si comunica algo, y se apaga con `prefers-reduced-motion`.
 - Tema oscuro único en la primera versión.

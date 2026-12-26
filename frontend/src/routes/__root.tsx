@@ -1,6 +1,7 @@
 import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
 import { Header } from "@/componentes/Header";
-import { cambiarIdioma, t, useIdioma } from "@/motor/idioma";
+import { Pie } from "@/componentes/Pie";
+import { t, useIdioma } from "@/motor/idioma";
 
 export const Route = createRootRoute({
   component: Raiz,
@@ -27,12 +28,7 @@ function Raiz() {
     <div key={idioma} className="pagina">
       <Header />
       <main className="marco"><Outlet /></main>
-      <footer className="marco pie-de-pagina">
-        <span>{t("Juegos cortos. No son una prueba médica ni prometen mejorar tu mente.", "Short games. Not a medical test, and no promise to improve your mind.")}</span>
-        <Link to="/ranking">{t("Ranking", "Ranking")}</Link>
-        <Link to="/privacidad">{t("Privacidad", "Privacy")}</Link>
-        <button onClick={() => cambiarIdioma(idioma === "es" ? "en" : "es")}>{idioma === "es" ? "English" : "Español"}</button>
-      </footer>
+      <Pie />
     </div>
   );
 }

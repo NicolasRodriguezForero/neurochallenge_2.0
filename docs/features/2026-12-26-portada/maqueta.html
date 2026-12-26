@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroChallenge: maqueta de la portada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Sin ?v= muestra el comparador; con ?v=a, b o c, la propuesta sola. */
+:root{--fondo:#050a0f;--superficie:#0d1520;--borde:#1a2535;--linea:#34465a;--texto:#eaf1f7;--suave:#93a4b5;--ya:#00ff87;--espera:#ff6b5e;--oscuro:#04120b;
+--reflejos:#00ff87;--memoria:#00cfff;--atencion:#ff8fcf;--coordinacion:#ffc24b;--estrategia:#c9d6e2;--titulos:"Plus Jakarta Sans",Inter,sans-serif;--barra:#00ff87}
+[data-v=b]{--barra:#00cfff}[data-v=c]{--barra:#eaf1f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--texto);font:400 1rem/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--titulos);font-weight:800;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.2vw,4.2rem)}h2{font-size:clamp(1.65rem,3.2vw,2.4rem)}h3{font-size:1.2rem;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}ul,ol{list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--texto);outline-offset:3px}
+svg{display:block}
+.marco{width:min(1180px,100% - 40px);margin-inline:auto}
+.suave{color:var(--suave)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;background:var(--ya);color:var(--oscuro);font-weight:600;white-space:nowrap}
+.boton:active{transform:translateY(2px)}
+.boton.sec{background:none;color:var(--texto);box-shadow:inset 0 0 0 1px var(--linea)}
+.boton.negro{background:var(--oscuro);color:var(--texto)}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Barra */
+.cabecera{position:sticky;top:0;z-index:40;background:var(--barra);color:var(--oscuro);transition:background .25s,color .25s}
+.cabecera .marco{display:flex;align-items:center;gap:20px;min-height:72px}
+.logo{font:800 1.2rem/1 var(--titulos);letter-spacing:-.03em;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:20px;height:20px;border-radius:50%;background:linear-gradient(90deg,var(--espera) 50%,var(--fondo) 50%)}
+.cabecera nav{display:flex;gap:2px}
+.cabecera nav a,.arriba{display:flex;align-items:center;gap:7px;padding:10px 13px;border-radius:10px;font-weight:600}
+.cabecera nav a:hover{background:rgb(4 18 11/.1)}
+.cabecera nav a.activo{background:var(--oscuro);color:var(--texto)}
+.cabecera nav svg,.arriba{display:none}
+.entrar{padding:10px 18px;border-radius:10px;font-weight:600;box-shadow:inset 0 0 0 2px currentColor}
+.bajado .cabecera{background:rgb(5 10 15/.55);color:var(--texto);backdrop-filter:blur(8px)}
+.bajado .cabecera nav a:hover{background:rgb(255 255 255/.1)}
+.bajado .cabecera nav a.activo{background:none;color:var(--barra)}
+.bajado .logo i{background:linear-gradient(90deg,var(--espera) 50%,var(--ya) 50%)}
+
+section{padding:clamp(44px,6vw,80px) 0}
+section[id]{scroll-margin-top:40px}
+section>.marco>h2+p{color:var(--suave);margin-top:12px;max-width:56ch}
+.hero p{font-size:clamp(1.05rem,1.5vw,1.2rem);color:#c3d0dc;margin-top:18px;max-width:46ch}
+.hero-dos{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+
+/* A: mosaico */
+.mosaico{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.mosaico button{grid-column:span 2;aspect-ratio:1/1.12;border-radius:20px;background:var(--color);color:var(--oscuro);padding:16px;display:flex;flex-direction:column;justify-content:space-between;font:700 1rem var(--titulos);transition:transform .18s}
+.mosaico button:nth-child(-n+2){grid-column:span 3;aspect-ratio:1.5}
+.mosaico button:hover{transform:translateY(-4px)}
+.mosaico svg{width:62px;align-self:flex-end}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:36px}
+.tres li{border-top:4px solid var(--color);padding-top:18px}
+.tres h3{margin-bottom:8px}.tres p{color:var(--suave)}
+
+/* Ronda */
+.ronda{background:var(--superficie);border-radius:24px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.ronda p{color:var(--suave);margin-top:12px}
+.pasos li{display:flex;align-items:center;gap:16px;padding:13px 0;border-top:1px solid var(--borde)}
+.pasos li:first-child{border:0}
+.pasos small{display:block;color:var(--suave);font-size:.92rem;line-height:1.4}
+.mini{flex:none;width:56px;height:56px;padding:12px;border-radius:14px;background:var(--color);color:var(--oscuro)}
+
+/* Formas de jugar */
+.formas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.forma{display:flex;gap:18px;align-items:center;background:var(--superficie);border-radius:20px;padding:22px;transition:background .15s;width:100%}
+.forma:hover{background:#142031}
+.forma p{color:var(--suave);margin-top:4px;line-height:1.45}
+.forma .mini svg{width:32px;height:32px}
+
+/* B: franjas */
+.bandas{display:flex;gap:8px;height:430px;margin-top:36px}
+.banda{flex:1;min-width:0;border-radius:20px;background:var(--color);color:var(--oscuro);overflow:hidden;position:relative;transition:flex .35s cubic-bezier(.2,.8,.2,1)}
+.banda>button{position:absolute;inset:0;padding:20px;width:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.banda>button svg{width:64px}
+.banda>button h3{font-size:1.12rem}
+.banda .detalle{display:none}
+.banda.abierta{flex:3.6}
+.banda.abierta>button{pointer-events:none}
+.banda.abierta>button svg{width:120px;align-self:flex-end}
+.banda.abierta>button h3{visibility:hidden}
+.banda.abierta .detalle{display:block;position:absolute;left:24px;right:24px;bottom:24px;min-width:300px}
+.detalle h3{font-size:2rem}.hero .detalle p{color:var(--oscuro);font-size:1.05rem;margin:8px 0 18px;font-weight:500;max-width:36ch}
+
+/* C: demostración */
+.demo{border-radius:24px;background:var(--superficie);padding:clamp(18px,2.4vw,28px)}
+.pantalla{height:270px;border-radius:16px;background:var(--fondo);display:grid;place-items:center;position:relative;overflow:hidden}
+.pantalla .disco{width:170px;height:170px;border-radius:50%;background:var(--espera);display:grid;place-items:center;color:var(--oscuro);font:800 1.5rem var(--titulos)}
+.demo[data-paso="1"] .disco{background:var(--ya)}
+.demo[data-paso="2"] .disco{background:none;color:var(--texto);width:auto;font-size:1.9rem;text-align:center}
+.mano{position:absolute;left:calc(50% + 24px);top:calc(50% + 22px);width:64px;opacity:0;color:var(--texto);transform:translate(26px,26px);transition:transform .25s,opacity .2s}
+.demo[data-paso="1"] .mano{opacity:1;transform:none}
+.guia{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.guia button{padding:12px 4px 4px;border-top:4px solid var(--borde);color:var(--suave);font-size:.95rem;line-height:1.35}
+.guia button[aria-current=true]{border-color:var(--texto);color:var(--texto)}
+.guia b{display:block}
+.preguntas{max-width:760px;margin-top:22px}
+.preguntas details{border-bottom:1px solid var(--borde)}
+.preguntas summary{padding:18px 0;font-weight:600;font-size:1.08rem;cursor:pointer}
+.preguntas p{color:var(--suave);padding:0 0 20px;max-width:62ch}
+
+/* Pie */
+footer{border-top:1px solid var(--borde);padding:34px 0}
+footer .marco{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap}
+.frase{font:700 1.2rem/1.3 var(--titulos);letter-spacing:-.02em;margin-right:auto;max-width:30ch}
+.pie-der{display:flex;align-items:center;gap:22px;position:relative}
+.idioma{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border-radius:12px;font-weight:600;box-shadow:inset 0 0 0 1px var(--linea);white-space:nowrap}
+.menu{position:absolute;right:0;bottom:56px;background:var(--texto);color:var(--fondo);border-radius:14px;padding:6px;min-width:210px}
+.menu button{display:flex;justify-content:space-between;width:100%;padding:12px 14px;border-radius:9px;font-weight:600}
+.menu button:hover{background:#d3dee8}
+
+/* Antes de jugar */
+.juego{min-height:calc(100dvh - 72px);padding:24px 0 48px}
+.volver{padding:10px 0;font-weight:600;color:var(--suave)}
+.previa{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;background:var(--superficie);margin-top:8px}
+.previa .lado{background:var(--color);color:var(--oscuro);display:grid;place-items:center;min-height:440px}
+.previa .lado svg{width:46%}
+.previa .texto{padding:clamp(24px,4vw,52px);align-self:center}
+.previa dl{margin:22px 0 28px}.previa dt{color:var(--suave);font-size:.95rem;margin-top:14px}.previa dd{font-weight:600;font-size:1.1rem}
+.tablero{display:grid;place-items:center;text-align:center;width:100%;height:clamp(420px,70vh,620px);border-radius:24px;font:800 clamp(1.7rem,5vw,3rem) var(--titulos);touch-action:manipulation;padding:20px}
+
+@media(max-width:860px){
+ .cabecera .marco{min-height:60px;gap:6px;width:calc(100% - 28px)}
+ .logo{font-size:1.05rem;gap:7px}.logo i{width:16px;height:16px}
+ .arriba{display:flex;padding:9px 8px;font-size:.92rem}.arriba svg{width:17px}
+ .entrar{padding:8px 12px;font-size:.92rem}
+ .cabecera nav{display:none}
+ .abajo{position:fixed;inset:auto 0 0;z-index:50;display:flex;background:var(--superficie);border-top:1px solid var(--borde);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .abajo a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:.75rem;font-weight:500;color:var(--suave)}
+ .abajo a.activo{color:var(--barra)}
+ .hero{padding-top:32px}
+ .hero-dos,.ronda,.previa{grid-template-columns:1fr;gap:32px}
+ .tres,.formas{grid-template-columns:1fr;gap:24px}.formas{gap:10px}
+ .acciones .boton{width:100%}
+ .mosaico svg{width:44px}.mosaico button{padding:12px 10px;border-radius:16px;font-size:.84rem}
+ .bandas{flex-direction:column;height:auto;margin-top:26px}
+ .banda,.banda.abierta{flex:none}
+ .banda>button{position:static;flex-direction:row-reverse;align-items:center;padding:12px 16px}
+ .banda>button svg{width:40px}
+ .banda.abierta>button svg{width:56px;align-self:center}.banda.abierta>button h3{visibility:visible;font-size:1.6rem}
+ .banda.abierta .detalle{position:static;padding:0 16px 18px;min-width:0}.banda.abierta .detalle h3{display:none}.hero .detalle p{margin-top:0}.detalle .boton{width:100%}
+ .pantalla{height:220px}.pantalla .disco{width:140px;height:140px}.demo[data-paso="2"] .disco{height:auto}
+ .previa{gap:0}.previa .lado{min-height:180px}.previa .lado svg{width:110px}.previa .boton{width:100%}
+ footer{padding-bottom:104px}.pie-der{width:100%;justify-content:flex-end}
+}
+@media(min-width:861px){.abajo{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Comparador */
+.comp{padding:20px 24px 40px}
+.comp header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.comp header button{padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:inset 0 0 0 1px var(--linea)}
+.comp header button[aria-pressed=true]{background:var(--texto);color:var(--fondo)}
+.comp header a{margin-left:auto;text-decoration:underline;color:var(--suave)}
+.marcos{display:flex;gap:24px;align-items:flex-start;margin-top:18px}
+.marcos iframe{border:0;background:var(--fondo);transform-origin:0 0}
+.caja{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--linea);flex:none}
+</style>
+</head>
+<body>
+<script>
+const fuente='<!doctype html>'+document.documentElement.outerHTML;
+const D={
+ reaccion:'<circle cx="60" cy="60" r="54"/>',
+ secuencia:[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${i%3*42}" y="${Math.floor(i/3)*42}" width="36" height="36" rx="8" opacity="${i==1||i==5?1:.18}"/>`).join(''),
+ tinta:'<path d="M60 6c22 30 36 48 36 68a36 36 0 0 1-72 0C24 54 38 36 60 6z"/><path d="M44 74a18 18 0 0 0 16 18" fill="none" stroke="var(--atencion)" stroke-width="6" stroke-linecap="round"/>',
+ punteria:'<circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="33" fill="var(--color)"/><circle cx="60" cy="60" r="15"/>',
+ balanza:'<path d="M14 40h92" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="22" cy="60" r="16"/><rect x="84" y="46" width="28" height="28" rx="5"/><path d="M60 36L82 110H38z"/>'};
+const dib=s=>`<svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">${D[s]}</svg>`;
+const ic=p=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={inicio:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',juegos:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/>',rafaga:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',salas:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.600"/>',ranking:'<path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6"/>',progreso:'<path d="M3 3v18h18M7 15l4-4 3 3 6-7"/>',mundo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',semana:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
+const H=[
+ {f:'Reflejos',c:'reflejos',s:'reaccion',j:'Reacción',q:'Responder rápido cuando algo cambia.',a:'Toca apenas cambie el color.',r:'Tu tiempo de reacción'},
+ {f:'Memoria',c:'memoria',s:'secuencia',j:'Secuencia',q:'Recordar lo que acabas de ver.',a:'Repite el orden. Cada nivel suma una casilla.',r:'Los niveles que completes'},
+ {f:'Atención',c:'atencion',s:'tinta',j:'Tinta',q:'Concentrarte sin caer en la trampa.',a:'Elige el color de la tinta, no lo que dice la palabra.',r:'Tus aciertos'},
+ {f:'Coordinación',c:'coordinacion',s:'punteria',j:'Puntería',q:'Que el ojo y la mano trabajen juntos.',a:'Dale a 15 blancos lo más rápido que puedas.',r:'Tu tiempo por blanco'},
+ {f:'Estrategia',c:'estrategia',s:'balanza',j:'Balanza',q:'Pensar bien antes de decidir.',a:'Suma las figuras y toca el lado que pesa más.',r:'Tus aciertos'}];
+const FRASE={a:'Desafíos mentales para mantener tu mente activa.',b:'Un desafío al día mantiene despierta la curiosidad.',c:'Tu mente también quiere salir a jugar.'};
+const v=new URLSearchParams(location.search).get('v')||(self!==top&&/^[abc]$/.test(name)?name:null);
+const col=h=>`style="--color:var(--${h.c})"`;
+
+const barra=()=>{
+ const n=[['inicio','Inicio'],['juegos','Juegos'],['rafaga','Ráfaga'],['salas','Salas'],['ranking','Ranking'],['progreso','Progreso']];
+ const e=x=>x.map(([k,t])=>`<a href="#" class="${k=='inicio'?'activo':''}">${ic(I[k])}<span>${t}</span></a>`).join('');
+ return `<header class="cabecera"><div class="marco"><a href="#" class="logo"><i></i>NeuroChallenge</a><nav aria-label="Principal">${e(n)}</nav><a href="#" class="arriba">${ic(I.ranking)}Ranking</a><a href="#" class="entrar">Entrar</a></div></header>
+ <nav class="abajo" aria-label="Principal">${e(n.filter(x=>x[0]!='ranking'))}</nav>`};
+const pie=()=>`<footer><div class="marco"><p class="frase">${FRASE[v]}</p><div class="pie-der"><a href="#">Privacidad</a><button class="idioma" aria-expanded="false">${ic(I.mundo)}Cambiar idioma</button></div></div></footer>`;
+const ronda=()=>`<section id="ronda"><div class="marco"><div class="ronda"><div><h2>La ronda de hoy</h2><p>Tres desafíos nuevos cada día, los mismos para todo el mundo. Toma unos dos minutos y cada uno se juega una sola vez.</p><div class="acciones"><button class="boton" data-j="1">Jugar la ronda</button></div></div><ul class="pasos">${[1,3,4].map(i=>`<li ${col(H[i])}><span class="mini">${dib(H[i].s)}</span><span><b>${H[i].j}</b><small>${H[i].a}</small></span></li>`).join('')}</ul></div></div></section>`;
+const forma=(c,i,t,p)=>`<a href="#" class="forma" style="--color:var(--${c})"><span class="mini">${ic(I[i])}</span><span><h3>${t}</h3><p>${p}</p></span></a>`;
+const formas=t=>`<section><div class="marco"><h2>${t}</h2><div class="formas">
+ ${forma('atencion','rafaga','Ráfaga','Desafíos de cinco segundos, uno tras otro y cada vez más rápido.')}
+ ${forma('memoria','salas','Salas para jugar en grupo','Hasta ocho personas. Cada quien entra con un código desde su teléfono.')}
+ ${forma('coordinacion','semana','Reto de la semana','Un juego conocido con una regla distinta. Cambia cada lunes.')}
+ ${forma('reflejos','ranking','Ranking','Mira las mejores marcas de la ronda, de la semana y de cada juego.')}</div></div></section>`;
+
+const P={
+a:()=>`<section class="hero"><div class="marco hero-dos"><div><h1>Pon a prueba tu mente, un desafío a la vez</h1><p>NeuroChallenge reúne 24 desafíos de reflejos, memoria, atención, coordinación y estrategia. Cada uno se explica en una frase y puedes jugar sin crear una cuenta.</p><div class="acciones"><a class="boton" href="#ronda">Ver la ronda de hoy</a><a class="boton sec" href="#como">¿Cómo funciona?</a></div></div>
+ <div class="mosaico">${H.map((h,i)=>`<button ${col(h)} data-j="${i}">${h.f}${dib(h.s)}</button>`).join('')}</div></div></section>
+ <section id="como"><div class="marco"><h2>Cómo funciona</h2><ol class="tres"><li style="--color:var(--memoria)"><h3>Elige un desafío</h3><p>Empieza por la ronda de hoy o por la habilidad que más te llame la atención.</p></li><li style="--color:var(--coordinacion)"><h3>Lee la instrucción</h3><p>Antes de jugar ves qué hay que hacer. Nada empieza hasta que tocas el botón Empezar.</p></li><li style="--color:var(--reflejos)"><h3>Mira tu resultado</h3><p>Tu marca queda guardada para que intentes superarla la próxima vez.</p></li></ol></div></section>${ronda()}${formas('Más formas de jugar')}`,
+b:()=>`<section class="hero"><div class="marco"><h1>¿Qué quieres poner a prueba hoy?</h1><p>NeuroChallenge reúne 24 desafíos mentales agrupados en cinco habilidades. Toca una para saber de qué se trata y probar un ejemplo.</p>
+ <div class="bandas">${H.map((h,i)=>`<div class="banda ${i==0?'abierta':''}" ${col(h)}><button aria-expanded="${i==0}">${dib(h.s)}<h3>${h.f}</h3></button><div class="detalle"><h3>${h.f}</h3><p>${h.q} Por ejemplo, en ${h.j}: ${h.a[0].toLowerCase()+h.a.slice(1)}</p><button class="boton negro" data-j="${i}">Probar ${h.j}</button></div></div>`).join('')}</div></div></section>${ronda()}${formas('También puedes jugar así')}`,
+c:()=>`<section class="hero"><div class="marco hero-dos"><div><h1>Desafíos para tu mente, fáciles de entender</h1><p>En NeuroChallenge hay 24 desafíos. Todos funcionan igual: lees una instrucción, juegas y ves tu resultado. Este es un ejemplo.</p><div class="acciones"><button class="boton" data-j="0">Probar este desafío</button><a class="boton sec" href="#caminos">Ver qué más hay</a></div></div>
+ <div class="demo" data-paso="0"><div class="pantalla"><div class="disco">Espera</div><svg class="mano" viewBox="0 0 24 24" fill="currentColor" stroke="#050a0f" stroke-width="1" aria-hidden="true"><path d="M8 11V4a2 2 0 0 1 4 0v6l6.500 1.300A3 3 0 0 1 21 14.300V17a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.700L4 15a1.800 1.800 0 0 1 2.700-2.300z"/></svg></div><div class="guia"><button aria-current="true"><b>Espera</b>El círculo está rojo.</button><button><b>Toca</b>Cambió a verde.</button><button><b>Listo</b>Ves tu tiempo.</button></div></div></div></section>
+ <section id="caminos"><div class="marco"><h2>¿Por dónde quieres empezar?</h2><div class="formas">
+ ${forma('reflejos','semana','Tengo dos minutos','La ronda de hoy: tres desafíos, los mismos para todo el mundo.').replace('href="#"','href="#ronda"')}
+ ${forma('estrategia','juegos','Quiero explorar','Los 24 desafíos, ordenados por habilidad.')}
+ ${forma('memoria','salas','Estoy con más gente','Abre una sala y juega con hasta ocho personas, cada quien en su teléfono.')}
+ ${forma('coordinacion','ranking','Quiero competir','Mira el ranking y las mejores marcas de cada juego.')}</div></div></section>${ronda()}
+ <section><div class="marco"><h2>Preguntas frecuentes</h2><div class="preguntas"><details open><summary>¿Necesito una cuenta?</summary><p>No. Puedes jugar de inmediato. La cuenta sirve para guardar tu progreso y aparecer en el ranking.</p></details><details><summary>¿Qué es la ronda de hoy?</summary><p>Son tres desafíos que cambian cada día. A todo el mundo le tocan los mismos, así se pueden comparar los resultados.</p></details><details><summary>¿Qué es Ráfaga?</summary><p>Desafíos de cinco segundos, uno tras otro y cada vez más rápido.</p></details></div></div></section>`};
+
+function pagina(){
+ document.documentElement.dataset.v=v;
+ const pintar=h=>{document.body.innerHTML=barra()+`<main>${h}</main>`+pie();scrollTo({top:0,behavior:'instant'});vida()};
+ const inicio=()=>pintar(P[v]());
+ let reloj;
+ function vida(){
+  clearInterval(reloj);
+  const d=document.querySelector('.demo');
+  if(d){const ir=n=>{d.dataset.paso=n;d.querySelector('.disco').innerHTML=['Espera','¡Toca!','Este fue tu tiempo'][n];d.querySelectorAll('.guia button').forEach((b,i)=>b.setAttribute('aria-current',i==n))};
+   d.querySelectorAll('.guia button').forEach((b,i)=>b.onclick=()=>{clearInterval(reloj);ir(i)});
+   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)reloj=setInterval(()=>ir((+d.dataset.paso+1)%3),2200)}
+ }
+ function previa(i){const h=H[i];pintar(`<div class="marco juego"><button class="volver" data-inicio>← Volver al inicio</button><div class="previa" ${col(h)}><div class="lado">${dib(h.s)}</div><div class="texto"><h1 style="font-size:clamp(2rem,4vw,3rem)">${h.j}</h1><dl><dt>Qué tienes que hacer</dt><dd>${h.a}</dd><dt>Qué se mide</dt><dd>${h.r}</dd><dt>Habilidad</dt><dd>${h.f}</dd></dl><button class="boton" data-empezar="${i}">Empezar</button></div></div></div>`)}
+ function jugar(i){
+  if(i!=0)return pintar(`<div class="marco juego"><button class="volver" data-inicio>← Volver al inicio</button><div class="tablero" style="background:var(--superficie)">Aquí se abre ${H[i].j}.<br>En la maqueta solo se juega Reacción.</div></div>`);
+  pintar(`<div class="marco juego"><button class="volver" data-inicio>← Salir del juego</button><button class="tablero"></button></div>`);
+  const t=document.querySelector('.tablero');let e,t0,to;
+  const pon=(s,x,c)=>{e=s;t.textContent=x;t.style.background=c;t.style.color=c=='var(--superficie)'?'var(--texto)':'var(--oscuro)'};
+  const ronda=()=>{pon('espera','Espera el verde','var(--espera)');to=setTimeout(()=>{if(!t.isConnected)return;pon('ya','¡Toca!','var(--ya)');t0=performance.now()},1500+Math.random()*2000)};
+  t.onpointerdown=()=>{if(e=='espera'){clearTimeout(to);pon('fin','Muy pronto. Toca para repetir','var(--superficie)')}else if(e=='ya')pon('fin',Math.round(performance.now()-t0)+' ms. Toca para repetir','var(--superficie)');else ronda()};ronda()}
+ addEventListener('scroll',()=>document.documentElement.classList.toggle('bajado',scrollY>24),{passive:true});
+ document.addEventListener('click',ev=>{
+  const q=s=>ev.target.closest(s);let x;
+  if(x=q('[data-j]'))return previa(+x.dataset.j);
+  if(x=q('[data-empezar]'))return jugar(+x.dataset.empezar);
+  if(q('[data-inicio]')||q('.logo'))return ev.preventDefault(),inicio();
+  if(x=q('.banda>button')){document.querySelectorAll('.banda').forEach(b=>{const si=b==x.parentNode;b.classList.toggle('abierta',si);b.firstChild.setAttribute('aria-expanded',si)});return}
+  const m=document.querySelector('.menu');
+  if(m){m.remove();document.querySelector('.idioma').setAttribute('aria-expanded',false)}
+  else if(x=q('.idioma')){x.setAttribute('aria-expanded',true);x.insertAdjacentHTML('afterend','<div class="menu"><button>Español <span>✓</span></button><button lang="en">English</button></div>')}
+  if((x=q('a'))){ev.preventDefault();const h=x.getAttribute('href');if(h.length>1)document.querySelector(h).scrollIntoView()}
+ });
+ inicio();
+}
+
+function comparador(){
+ const T={a:['A. Explicación clara','Barra verde. Dice qué es NeuroChallenge, muestra las cinco habilidades y explica en tres pasos cómo se juega.'],b:['B. Por habilidades','Barra azul. La persona elige qué quiere poner a prueba y cada franja se abre con su explicación.'],c:['C. Con demostración','Barra clara. Un ejemplo animado enseña a jugar, y luego se elige según el momento.']};
+ let a='a';const base=location.href.split(/[?#]/)[0];
+ const pinta=()=>{
+  document.body.innerHTML=`<div class="comp"><header>${Object.keys(T).map(k=>`<button aria-pressed="${k==a}" data-k="${k}">${T[k][0]}</button>`).join('')}<a href="${base}?v=${a}" target="_blank">Abrir sola</a></header><p class="suave">${T[a][1]} Desplázate dentro de cada pantalla.</p><div class="marcos"><div class="caja" id="tel"><iframe title="Teléfono" name="${a}" style="width:375px;height:720px"></iframe></div><div class="caja" id="esc"><iframe title="Escritorio" name="${a}" style="width:1240px;height:840px"></iframe></div></div></div>`;
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{a=b.dataset.k;pinta()});document.querySelectorAll('iframe').forEach(f=>f.srcdoc=fuente);medir()};
+ const medir=()=>{const t=document.querySelector('#tel'),e=document.querySelector('#esc');t.style.cssText='width:375px;height:720px';const w=innerWidth-48-375-24-16;e.hidden=w<300;const s=Math.min(1,w/1240);e.style.cssText=`width:${1240*s}px;height:${840*s}px;${w<300?'display:none':''}`;e.firstChild.style.transform=`scale(${s})`};
+ addEventListener('resize',medir);pinta();
+}
+P[v]?pagina():comparador();
+</script>
+</body>
+</html>
