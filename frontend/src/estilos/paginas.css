@@ -222,3 +222,41 @@ h1.codigo { font-size: clamp(5rem, 22vw, 13rem); letter-spacing: 0.04em; line-he
   .abrir-sala button { min-height: 170px; }
 }
 @media (max-width: 360px) { .mosaico a:nth-child(n + 3) { padding-inline: 8px; font-size: 0.72rem; } }
+
+/* Panel de administración */
+.panel .total { display: flex; align-items: center; gap: 16px; margin: 22px 0 26px; font-weight: 600; font-size: 1.1rem; }
+.total .cifra { font-size: 4rem; line-height: 1; }
+.total small { display: block; font-weight: 400; color: var(--suave); }
+[data-estado="constante"] { --color: var(--reflejos); }
+[data-estado="activa"] { --color: var(--memoria); }
+[data-estado="ocasional"] { --color: var(--coordinacion); }
+[data-estado="nueva"] { --color: var(--estrategia); }
+[data-estado="inactiva"] { --color: var(--suave); }
+[data-estado="suspendida"] { --color: var(--espera); }
+.grupos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.grupos button { display: flex; flex-direction: column; padding: 18px; border-radius: var(--radio); background: var(--superficie); text-align: left; }
+.grupos button:hover { background: var(--borde); }
+.grupos button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color); }
+.grupos .cifra { display: block; font-size: 2.4rem; line-height: 1.1; color: var(--color); }
+.grupos strong, .grupos small { display: block; }
+.grupos small { margin-top: 4px; color: var(--suave); line-height: 1.4; }
+.cuentas-titulo { display: flex; align-items: center; justify-content: space-between; margin: 48px 0 16px; min-height: 48px; }
+.panel .aviso { margin-top: 16px; }
+.cuentas { margin-top: 18px; }
+.cuentas li { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 16px 0; border-top: 1px solid var(--borde); }
+.cuentas li:last-child { border-bottom: 1px solid var(--borde); }
+.cuentas strong { font-size: 1.1rem; overflow-wrap: anywhere; }
+.cuentas small { display: block; margin-top: 3px; color: var(--suave); font-size: 0.92rem; }
+.cuentas .acciones { flex: none; }
+.cuentas .boton { min-height: 44px; padding: 0 16px; }
+.estado { margin-left: 10px; padding: 2px 9px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--color); color: var(--color); font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+.confirmar { margin: auto; width: min(480px, 100% - 40px); padding: 28px; border-radius: 20px; background: var(--superficie); color: var(--texto); }
+.confirmar::backdrop { background: rgb(5 10 15 / 0.8); }
+@media (max-width: 760px) {
+  .grupos { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grupos button { padding: 14px; }
+  .cuentas li { flex-direction: column; align-items: stretch; }
+  .cuentas .boton { flex: 1; }
+}
+.panel .unirse .campo { flex: 1 1 220px; max-width: 360px; }
+.panel .unirse input { max-width: none; font: 400 1rem/1.5 "Inter Variable", system-ui, sans-serif; letter-spacing: normal; }

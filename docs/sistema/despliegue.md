@@ -97,8 +97,10 @@ En Railway, volver a publicar el despliegue anterior de la web. La versión de m
 
 ## Primera cuenta de administración
 
-Con ella se apagan juegos o modos sin desplegar (`PUT /api/config/apagados`).
+Con ella se abre `/panel` y se apagan juegos o modos sin desplegar (`PUT /api/config/apagados`). Primero se crea la cuenta en el sitio, como cualquier otra; después, con el proyecto enlazado:
 
 ```sh
-ADMIN_EMAIL=... ADMIN_PASSWORD=... python -m app.db.create_admin_user
+railway ssh -s api 'ADMIN_EMAIL=<correo de la cuenta> python -m app.db.create_admin_user'
 ```
+
+Solo sirve para la primera. Si no hay una cuenta con ese correo, `ADMIN_PASSWORD` permite crearla.

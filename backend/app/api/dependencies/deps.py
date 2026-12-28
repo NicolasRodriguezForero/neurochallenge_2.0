@@ -14,6 +14,8 @@ COOKIE_SESION = "nc_sesion"
 
 def abrir_sesion(respuesta: Response, usuario: User) -> None:
     """Guarda la sesión en una cookie que el JavaScript de la página no puede leer."""
+    if usuario.suspendida:
+        raise HTTPException(403, "cuenta_suspendida")
     vida = timedelta(minutes=JWT_EXPIRATION)
     token = firmar({"sub": str(usuario.id), "v": usuario.sesion_version}, "sesion", vida)
     respuesta.set_cookie(
@@ -33,7 +35,9 @@ def usuario_opcional(session: SessionDep, nc_sesion: Annotated[str | None, Cooki
     if not datos:
         return None
     usuario = session.get(User, UUID(datos["sub"]))
-    return usuario if usuario and usuario.sesion_version == datos["v"] else None
+    if not usuario or usuario.suspendida or usuario.sesion_version != datos["v"]:
+        return None
+    return usuario
 
 
 UsuarioOpcionalDep = Annotated[User | None, Depends(usuario_opcional)]

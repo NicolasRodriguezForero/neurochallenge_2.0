@@ -44,6 +44,7 @@ Los juegos corren en el navegador. El servidor entrega semillas, valida resultad
 | `GET /api/rankings/diaria`, `/semana`, `/juego/{slug}` | Tablas, por tipo de entrada | Opcional |
 | `GET /api/perfiles/{nombre}`, `/api/seguidos` | Perfil público y conocidos | Opcional |
 | `GET /api/config`, `PUT /config/apagados` | Juegos y modos apagados | Admin para cambiar |
+| `GET /api/admin/cuentas`, `PUT .../{id}/suspension`, `POST .../{id}/borrar` | Panel: cuentas por actividad, suspender y borrar. Nunca devuelve el correo | Admin |
 | `POST /api/conteos` | Suma anónima: primera partida, regreso al día 1 y 7 | No |
 | `POST /api/salas`, `GET` y `WS /api/salas/{codigo}` | Salas y duelos | No |
 | `GET /api/salud` | Revisa la base | No |

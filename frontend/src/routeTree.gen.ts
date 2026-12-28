@@ -19,6 +19,7 @@ import { Route as RankingImport } from './routes/ranking'
 import { Route as RafagaImport } from './routes/rafaga'
 import { Route as ProgresoImport } from './routes/progreso'
 import { Route as PrivacidadImport } from './routes/privacidad'
+import { Route as PanelImport } from './routes/panel'
 import { Route as CuentaImport } from './routes/cuenta'
 import { Route as IndexImport } from './routes/index'
 import { Route as SalaIndexImport } from './routes/sala/index'
@@ -81,6 +82,12 @@ const ProgresoRoute = ProgresoImport.update({
 const PrivacidadRoute = PrivacidadImport.update({
   id: '/privacidad',
   path: '/privacidad',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const PanelRoute = PanelImport.update({
+  id: '/panel',
+  path: '/panel',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -185,6 +192,13 @@ declare module '@tanstack/react-router' {
       path: '/cuenta'
       fullPath: '/cuenta'
       preLoaderRoute: typeof CuentaImport
+      parentRoute: typeof rootRoute
+    }
+    '/panel': {
+      id: '/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof PanelImport
       parentRoute: typeof rootRoute
     }
     '/privacidad': {
@@ -335,6 +349,7 @@ declare module '@tanstack/react-router' {
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cuenta': typeof CuentaRoute
+  '/panel': typeof PanelRoute
   '/privacidad': typeof PrivacidadRoute
   '/progreso': typeof ProgresoRoute
   '/rafaga': typeof RafagaRoute
@@ -360,6 +375,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cuenta': typeof CuentaRoute
+  '/panel': typeof PanelRoute
   '/privacidad': typeof PrivacidadRoute
   '/progreso': typeof ProgresoRoute
   '/rafaga': typeof RafagaRoute
@@ -386,6 +402,7 @@ export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
   '/cuenta': typeof CuentaRoute
+  '/panel': typeof PanelRoute
   '/privacidad': typeof PrivacidadRoute
   '/progreso': typeof ProgresoRoute
   '/rafaga': typeof RafagaRoute
@@ -413,6 +430,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cuenta'
+    | '/panel'
     | '/privacidad'
     | '/progreso'
     | '/rafaga'
@@ -437,6 +455,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cuenta'
+    | '/panel'
     | '/privacidad'
     | '/progreso'
     | '/rafaga'
@@ -461,6 +480,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/cuenta'
+    | '/panel'
     | '/privacidad'
     | '/progreso'
     | '/rafaga'
@@ -487,6 +507,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CuentaRoute: typeof CuentaRoute
+  PanelRoute: typeof PanelRoute
   PrivacidadRoute: typeof PrivacidadRoute
   ProgresoRoute: typeof ProgresoRoute
   RafagaRoute: typeof RafagaRoute
@@ -512,6 +533,7 @@ export interface RootRouteChildren {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CuentaRoute: CuentaRoute,
+  PanelRoute: PanelRoute,
   PrivacidadRoute: PrivacidadRoute,
   ProgresoRoute: ProgresoRoute,
   RafagaRoute: RafagaRoute,
@@ -546,6 +568,7 @@ export const routeTree = rootRoute
       "children": [
         "/",
         "/cuenta",
+        "/panel",
         "/privacidad",
         "/progreso",
         "/rafaga",
@@ -573,6 +596,9 @@ export const routeTree = rootRoute
     },
     "/cuenta": {
       "filePath": "cuenta.tsx"
+    },
+    "/panel": {
+      "filePath": "panel.tsx"
     },
     "/privacidad": {
       "filePath": "privacidad.tsx"
