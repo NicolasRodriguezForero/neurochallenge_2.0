@@ -12,6 +12,7 @@ La versión nueva está publicada en https://neuro-challenge.online. Se comprob�
 - Registro, entrada, recuperación de contraseña, borrar la cuenta y progreso sin cuenta que pasa a la cuenta.
 - Racha con día de gracia, niveles, 30 logros, 5 temas, huella para compartir, rankings y perfiles.
 - Portada que explica el sitio, con una demostración. Los juegos solo empiezan con el botón «Empezar». Cada uno explica antes cómo se juega y, al final, qué significa el resultado.
+- Panel de administración: cuentas por actividad, suspender y borrar.
 - Español al abrir e inglés si se elige, sonido, vibración, menos movimiento e instalación con práctica sin conexión.
 - Migración desde una base creada con el código anterior.
 
@@ -27,6 +28,6 @@ La versión nueva está publicada en https://neuro-challenge.online. Se comprob�
 
 ## Pendiente
 
-- **Carga:** la meta es menos de 2,5 s en 4G lenta. En local da 1 s con las páginas ya escritas; falta medir el sitio publicado.
+- **Carga:** la meta es menos de 2,5 s en 4G lenta. Medida en el sitio el 2026-12-28, dio 2,0 s la portada y 1,5 s un juego.
 - **Rankings:** antes de dar premios hace falta revisar las marcas a mano.
 - **Trazo, Pulso y Órbita** dependen de la vista o del ritmo: no tienen versión para lector de pantalla.

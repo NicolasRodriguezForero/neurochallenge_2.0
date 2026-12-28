@@ -19,4 +19,6 @@ class User(Base):
     sesion_version = Column(Integer, nullable=False, default=0, server_default="0")
     google_id = Column(String(64), unique=True, nullable=True)
     correo_verificado = Column(Boolean, nullable=False, default=False, server_default="false")
+    # Cuándo la suspendió administración. Vacío: la cuenta funciona
+    suspendida = Column(DateTime(timezone=True), nullable=True)
     perfil_publico = Column(Boolean, nullable=False, default=False, server_default="false")

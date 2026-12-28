@@ -9,6 +9,7 @@ function Privacidad() {
     t("Los desafíos son para divertirse. No son una prueba médica ni un diagnóstico.", "The challenges are for fun. They are not a medical test or a diagnosis."),
     t("Sin cuenta, tus partidas se guardan en este navegador. Al servidor llega el resultado, sin tu nombre.", "Without an account, your games are kept in this browser. The server gets the result, without your name."),
     t("Con cuenta guardamos tu nombre de jugador, tu correo, tu contraseña cifrada y tus partidas.", "With an account we store your player name, your email, your hashed password and your games."),
+    t("Quien administra el sitio ve tu nombre de jugador, cuándo creaste la cuenta y cuánto juegas, no tu correo. Puede suspender o borrar una cuenta.", "Whoever runs the site sees your player name, when you created the account and how much you play, not your email. They can suspend or delete an account."),
     t("Tu nombre de jugador aparece en los rankings. Tu perfil es privado hasta que lo hagas público.", "Your player name appears in rankings. Your profile is private until you make it public."),
     t("Usamos una sola cookie, para mantener tu sesión. No hay publicidad ni rastreadores.", "We use a single cookie, to keep you logged in. No ads, no trackers."),
     t("Contamos cuántas personas juegan por primera vez y cuántas vuelven, sin saber quiénes son.", "We count how many people play for the first time and how many come back, without knowing who they are."),

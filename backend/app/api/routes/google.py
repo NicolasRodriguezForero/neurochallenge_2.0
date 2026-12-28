@@ -107,6 +107,9 @@ def regreso(
     if not datos.get("email_verified"):
         return fallo
     respuesta = RedirectResponse(f"{PUBLIC_URL}/cuenta")
-    abrir_sesion(respuesta, cuenta_de_google(db, datos))
+    usuario = cuenta_de_google(db, datos)
+    if usuario.suspendida:
+        return RedirectResponse(f"{PUBLIC_URL}/cuenta?error=suspendida")
+    abrir_sesion(respuesta, usuario)
     respuesta.delete_cookie(COOKIE, path="/api/auth/google")
     return respuesta

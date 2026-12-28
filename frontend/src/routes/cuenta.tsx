@@ -5,7 +5,7 @@ import Entrar from "@/componentes/Entrar";
 import Registro from "@/componentes/Registro";
 import useAuth, { borrarCuenta, cambiarCuenta, logout, type User } from "@/hooks/useAuth";
 import { ajustar, useAjustes } from "@/motor/ajustes";
-import { mensajeDe, pedir } from "@/motor/api";
+import { ErrorApi, mensajeDe, pedir } from "@/motor/api";
 import { useConfig } from "@/motor/config";
 import { t } from "@/motor/idioma";
 import { sonar } from "@/motor/sonido";
@@ -35,6 +35,7 @@ function Acceso({ error }: { error?: string }) {
     <div>
       <h1>{nueva ? t("Crea tu cuenta", "Create your account") : t("Entra a tu cuenta", "Log in")}</h1>
       <p className="nota" style={{ margin: "12px 0 24px" }}>{t("Guarda tu progreso y te pone en los rankings. Lo que ya jugaste aquí se pasa solo.", "It saves your progress and puts you in the rankings. What you already played here comes along.")}</p>
+      {error === "suspendida" && <p className="aviso mal" role="alert" style={{ marginBottom: 20 }}>{mensajeDe(new ErrorApi("cuenta_suspendida"))}</p>}
       {error === "google" && <p className="aviso mal" role="alert" style={{ marginBottom: 20 }}>{t("No se pudo entrar con Google. Intenta de nuevo o usa tu correo.", "Couldn't log in with Google. Try again or use your email.")}</p>}
       <div className="acciones filtros" style={{ marginBottom: 20 }}>
         <button aria-pressed={nueva} onClick={() => setNueva(true)}>{t("Cuenta nueva", "New account")}</button>
@@ -64,6 +65,7 @@ function Perfil({ user }: { user: User }) {
     <div>
       <h1>{user.username}</h1>
       <p className="nota">{user.email}</p>
+      {user.is_superuser && <Link to="/panel" className="boton sec" style={{ marginTop: 18 }}>{t("Abrir el panel", "Open the panel")}</Link>}
       <form className="formulario" style={{ marginTop: 24 }} onSubmit={(e) => { e.preventDefault(); void intentar(() => cambiarCuenta({ username: nombre }), t("Nombre guardado.", "Name saved.")); }}>
         <label className="campo">
           <span>{t("Nombre de jugador", "Player name")}</span>

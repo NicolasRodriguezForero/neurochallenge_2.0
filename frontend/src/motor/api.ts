@@ -20,6 +20,10 @@ const MENSAJES: Record<string, Texto> = {
   sala_no_existe: { es: "No hay una sala con ese código.", en: "There is no room with that code." },
   sala_llena: { es: "La sala está llena.", en: "The room is full." },
   partida_en_curso: { es: "La partida ya empezó. Espera a que termine.", en: "The game already started. Wait for it to end." },
+  cuenta_suspendida: { es: "Esta cuenta está suspendida.", en: "This account is suspended." },
+  cuenta_protegida: { es: "Las cuentas de administración no se cambian desde aquí.", en: "Administrator accounts can't be changed here." },
+  cuenta_no_existe: { es: "Esa cuenta ya no existe.", en: "That account no longer exists." },
+  sin_permiso: { es: "Tu cuenta no tiene permiso para esto.", en: "Your account doesn't have permission for this." },
   sin_sesion: { es: "Inicia sesión para continuar.", en: "Log in to continue." },
 };
 

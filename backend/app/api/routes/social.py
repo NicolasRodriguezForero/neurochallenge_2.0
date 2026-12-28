@@ -40,7 +40,7 @@ def base(db, valor, entrada: str):
     return (
         db.query(User.id, User.username, valor.label("valor"))
         .join(Partida, Partida.user_id == User.id)
-        .filter(Partida.verificada, Partida.entrada == entrada)
+        .filter(Partida.verificada, Partida.entrada == entrada, User.suspendida.is_(None))
     )
 
 
@@ -82,7 +82,7 @@ def ranking_de_juego(
 @router.get("/perfiles/{username}")
 def perfil(username: str, db: SessionDep, usuario: UsuarioOpcionalDep):
     dueno = db.query(User).filter(func.lower(User.username) == username.lower()).first()
-    if not dueno or not (dueno.perfil_publico or (usuario and usuario.id == dueno.id)):
+    if not dueno or dueno.suspendida or not (dueno.perfil_publico or (usuario and usuario.id == dueno.id)):
         raise HTTPException(404, "perfil_no_existe")
     filas = (
         db.query(Partida.juego, func.min(Partida.valor), func.max(Partida.valor), func.count())
@@ -108,7 +108,7 @@ def perfil(username: str, db: SessionDep, usuario: UsuarioOpcionalDep):
 def mis_seguidos(db: SessionDep, usuario: CurrentUserDep):
     return [
         nombre for (nombre,) in db.query(User.username).join(Seguido, Seguido.seguido_id == User.id)
-        .filter(Seguido.user_id == usuario.id).order_by(User.username)
+        .filter(Seguido.user_id == usuario.id, User.suspendida.is_(None)).order_by(User.username)
     ]
 
 
@@ -117,7 +117,7 @@ def seguir(username: str, db: SessionDep, usuario: CurrentUserDep):
     limitar(f"seguir:{usuario.id}", 60, 3600)
     otra = db.query(User).filter(func.lower(User.username) == username.lower()).first()
     # Solo se puede seguir a quien tiene el perfil público
-    if not otra or otra.id == usuario.id or not otra.perfil_publico:
+    if not otra or otra.id == usuario.id or otra.suspendida or not otra.perfil_publico:
         raise HTTPException(404, "perfil_no_existe")
     db.execute(
         insert(Seguido).values(user_id=usuario.id, seguido_id=otra.id).on_conflict_do_nothing()
