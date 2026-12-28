@@ -10,9 +10,15 @@ const definicion: Definicion = {
     en: "Tap the circle. Only the circle.",
   },
   accion: {
-    es: "Toca con el círculo y contente con el cuadrado.",
+    es: "Toca si sale un círculo. Si sale un cuadrado, no toques.",
     en: "Tap on circles, hold back on squares.",
   },
+  pasos: [
+    { es: "Si aparece un círculo, toca rápido.", en: "If a circle appears, tap fast." },
+    { es: "Si aparece un cuadrado, no toques nada.", en: "If a square appears, don't tap." },
+    { es: "Los errores empeoran tu tiempo.", en: "Mistakes make your time worse." },
+  ],
+  termina: { es: "Termina cuando pasan todas las figuras.", en: "It ends when all the shapes have passed." },
   unidad: { es: "ms", en: "ms" },
   menorEsMejor: true,
   escala: [700, 300],

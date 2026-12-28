@@ -13,6 +13,12 @@ const definicion: Definicion = {
     es: "Suma las figuras y toca el lado que pesa más.",
     en: "Add up the shapes and tap the heavier side.",
   },
+  pasos: [
+    { es: "Arriba ves cuánto vale cada figura.", en: "At the top you see what each shape is worth." },
+    { es: "Suma las figuras de cada lado.", en: "Add up the shapes on each side." },
+    { es: "Toca el lado que pesa más.", en: "Tap the heavier side." },
+  ],
+  termina: { es: "Dura 30 segundos. Cada error te quita uno.", en: "It lasts 30 seconds. Each mistake costs you one." },
   unidad: { es: "aciertos", en: "correct" },
   menorEsMejor: false,
   escala: [3, 22],

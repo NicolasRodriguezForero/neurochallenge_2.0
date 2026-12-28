@@ -92,7 +92,7 @@ export function Rafaga() {
         <span className="franjas" aria-hidden="true"><i /><i /><i /><i /><i /></span>
         <h1>{t("Cinco segundos. Tres vidas.", "Five seconds. Three lives.")}</h1>
         <div className="pie">
-          <p>{t(`${micros?.length ?? 15} microjuegos encadenados, cada vez más rápido. ¿Cuántos seguidos?`, `${micros?.length ?? 15} micro games in a row, faster every time. How many can you chain?`)}</p>
+          <p>{t(`${micros?.length ?? 15} microjuegos, uno tras otro y cada vez más rápido. Antes de cada uno lees qué hacer. Si fallas tres, se acaba.`, `${micros?.length ?? 15} micro games, one after another and faster every time. You read what to do before each one. Miss three and it ends.`)}</p>
           {fallo
             ? <strong>{t("No se pudo descargar. Recarga la página.", "Couldn't load. Refresh the page.")}</strong>
             : <button className="boton ya" disabled={!micros} onClick={empezar}>{micros ? t("Empezar", "Start") : t("Preparando", "Getting ready")}</button>}

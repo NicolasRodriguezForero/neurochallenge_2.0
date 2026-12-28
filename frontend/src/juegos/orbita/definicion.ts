@@ -13,6 +13,12 @@ const definicion: Definicion = {
     es: "Toca para soltarte y caer en la siguiente órbita.",
     en: "Tap to let go and land on the next orbit.",
   },
+  pasos: [
+    { es: "Un punto gira alrededor de un círculo.", en: "A dot spins around a circle." },
+    { es: "Toca para que salga volando hacia el siguiente.", en: "Tap to send it flying to the next one." },
+    { es: "No esperes mucho: el círculo se cierra.", en: "Don't wait too long: the circle closes." },
+  ],
+  termina: { es: "Termina cuando no alcanzas el siguiente círculo.", en: "It ends when you miss the next circle." },
   unidad: { es: "saltos", en: "jumps" },
   menorEsMejor: false,
   escala: [0, 20],

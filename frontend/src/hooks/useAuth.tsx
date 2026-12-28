@@ -61,6 +61,7 @@ export default function useAuth() {
       oyentes.add(avisar);
       return () => oyentes.delete(avisar);
     },
+    () => estado,
     () => estado
   );
   return { ...actual, isAuthenticated: !!actual.user };

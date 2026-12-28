@@ -13,6 +13,14 @@ test("cada juego tiene definición, lógica y vista", () => {
       expect(archivos).toContain(`../juegos/${slug}/${archivo}`);
 });
 
+test("cada juego explica cómo se juega", () => {
+  for (const j of JUEGOS) {
+    expect(j.pasos.length, j.slug).toBeGreaterThanOrEqual(2);
+    expect(j.pasos.length, j.slug).toBeLessThanOrEqual(3);
+    for (const texto of [...j.pasos, j.termina]) expect(texto.es && texto.en, j.slug).toBeTruthy();
+  }
+});
+
 test("las definiciones son coherentes", () => {
   for (const j of JUEGOS) {
     const [peor, mejor] = j.escala;

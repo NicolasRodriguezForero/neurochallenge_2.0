@@ -78,7 +78,8 @@ function Portada() {
         </div>
       </section>
 
-      <RondaDeHoy />
+      {/* La portada compilada no sabe qué día es: la ronda aparece al arrancar */}
+      {!import.meta.env.SSR && <RondaDeHoy />}
 
       <section className="bloque preguntas">
         <h2>{t("Preguntas frecuentes", "Frequently asked questions")}</h2>

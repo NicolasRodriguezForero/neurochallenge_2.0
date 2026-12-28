@@ -13,6 +13,11 @@ const definicion: Definicion = {
     es: "Marca las casillas que se encendieron.",
     en: "Mark the tiles that lit up.",
   },
+  pasos: [
+    { es: "Unas casillas se encienden por un segundo.", en: "Some tiles light up for one second." },
+    { es: "Cuando se apaguen, toca las que estaban encendidas.", en: "When they go dark, tap the ones that were lit." },
+  ],
+  termina: { es: "Termina cuando fallas tres veces.", en: "It ends when you miss three times." },
   unidad: { es: "niveles", en: "levels" },
   menorEsMejor: false,
   escala: [0, 12],

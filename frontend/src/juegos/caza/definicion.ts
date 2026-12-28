@@ -13,6 +13,11 @@ const definicion: Definicion = {
     es: "Toca los números en orden, lo más rápido que puedas.",
     en: "Tap the numbers in order, as fast as you can.",
   },
+  pasos: [
+    { es: "Los números del 1 al 25 están revueltos.", en: "The numbers from 1 to 25 are shuffled." },
+    { es: "Tócalos en orden: 1, 2, 3...", en: "Tap them in order: 1, 2, 3..." },
+  ],
+  termina: { es: "Termina cuando tocas el 25.", en: "It ends when you tap 25." },
   unidad: { es: "s", en: "s" },
   menorEsMejor: true,
   escala: [60000, 18000],

@@ -23,7 +23,7 @@ export const useConfig = () =>
   useSyncExternalStore((avisar) => {
     oyentes.add(avisar);
     return () => oyentes.delete(avisar);
-  }, () => config);
+  }, () => config, () => config);
 
 export function useJuegos() {
   const { apagados } = useConfig();

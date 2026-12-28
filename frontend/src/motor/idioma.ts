@@ -36,7 +36,7 @@ export const useIdioma = () =>
   useSyncExternalStore((avisar) => {
     oyentes.add(avisar);
     return () => oyentes.delete(avisar);
-  }, idiomaActual);
+  }, idiomaActual, idiomaActual);
 
 /** Número con coma o punto decimal según el idioma. */
 export const decimal = (n: number, cifras = 1) =>

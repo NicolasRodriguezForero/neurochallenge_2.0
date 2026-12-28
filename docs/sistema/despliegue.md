@@ -2,7 +2,7 @@
 
 Dónde está publicado el sitio y cómo subir la versión nueva.
 
-Actualizado: 2026-12-24. La versión nueva está publicada desde ese día.
+Actualizado: 2026-12-28. La versión nueva está publicada desde ese día.
 
 ## Qué hay hoy
 
@@ -13,7 +13,7 @@ Revisado el 2026-12-24 en Railway, proyecto `Neurochallenge`, entorno `productio
 | Servicio `frontend` | Activo. Rama `main`, carpeta `/frontend`, `Dockerfile.production`. Se duerme sin visitas |
 | Servicio `api` | Activo. Rama `main`, carpeta `/backend`, `Dockerfile.production`. Sin dominio público |
 | Servicio `Postgres` | Activo. PostgreSQL 18, con volumen y sin acceso público |
-| Servicio `copias` | Copia nocturna de la base. Rama `mejoras/copias-de-la-base` hasta unirla, carpeta `/copias` |
+| Servicio `copias` | Copia nocturna de la base. Rama `main`, carpeta `/copias` |
 | Bucket `respaldos` | Privado. Solo guarda las copias |
 | Dominio `neuro-challenge.online` | Cloudflare delante, apunta a `frontend`, puerto 80 |
 
@@ -70,7 +70,9 @@ Al arrancar aplica las migraciones.
 
 El bucket borra solo lo viejo. La página de privacidad promete 60 días como máximo: si se cambia un plazo, se cambia allá también.
 
-**Revisar cada mes** que la última ejecución de `copias` terminó bien y que el archivo más nuevo del bucket es de hoy. Si falla, nadie avisa.
+**Aviso si falla.** Al terminar, `copias` anota la fecha en la base. El flujo `Copia de la base` de GitHub la revisa cada día y falla si tiene más de 25 horas; GitHub manda entonces un correo a quien editó por última vez el horario del flujo. Depende de tener activos los avisos de Actions en la cuenta. GitHub apaga los flujos programados tras 60 días sin cambios en el repositorio: avisa antes y se reactiva con un botón.
+
+**Revisar cada mes** que el archivo más nuevo del bucket es de hoy.
 
 **Restaurar.** Bajar el archivo con las credenciales del bucket (`railway bucket credentials -b respaldos`) y correr, desde PostgreSQL 18:
 

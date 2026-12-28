@@ -25,6 +25,10 @@ export interface Definicion {
   gancho: Texto;
   /** Qué se hace, en una frase. */
   accion: Texto;
+  /** Cómo se juega, en dos o tres pasos que entienda quien nunca ha jugado. */
+  pasos: Texto[];
+  /** Cuándo se acaba la partida. */
+  termina: Texto;
   /** "s" guarda milisegundos y muestra segundos. */
   unidad: Texto;
   menorEsMejor: boolean;
