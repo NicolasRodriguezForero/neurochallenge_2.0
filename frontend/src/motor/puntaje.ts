@@ -1,4 +1,4 @@
-import { decimal, t } from "./idioma";
+import { decimal, t, type Texto } from "./idioma";
 import type { Definicion } from "./tipos";
 
 type Reglas = Pick<Definicion, "escala" | "menorEsMejor" | "unidad">;
@@ -8,6 +8,20 @@ export function puntos({ escala: [peor, mejor] }: Pick<Reglas, "escala">, valor:
   const parte = (valor - peor) / (mejor - peor);
   return Math.round(Math.min(1, Math.max(0, parte)) * 100);
 }
+
+const VEREDICTOS: [desde: number, texto: Texto][] = [
+  [80, { es: "Excelente", en: "Excellent" }],
+  [55, { es: "Muy bien", en: "Very good" }],
+  [30, { es: "Vas bien", en: "Doing well" }],
+  [0, { es: "Buen comienzo", en: "Good start" }],
+];
+
+/** El resultado en palabras, para quien no conoce la unidad. */
+export const veredicto = (puntaje: number) => t(VEREDICTOS.find(([desde]) => puntaje >= desde)![1]);
+
+/** "294 ms, 64 puntos": la marca y lo que vale. */
+export const conPuntos = (d: Reglas, valor: number) =>
+  `${marca(d, valor)}, ${puntos(d, valor)} ${t("puntos", "points")}`;
 
 export const esMejor = (d: Pick<Reglas, "menorEsMejor">, a: number, b: number) =>
   d.menorEsMejor ? a < b : a > b;

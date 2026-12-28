@@ -31,7 +31,7 @@ export function crearAlmacen<T>(clave: string, inicial: T) {
     useSyncExternalStore((avisar) => {
       oyentes.add(avisar);
       return () => oyentes.delete(avisar);
-    }, leer);
+    }, leer, leer);
 
   return { leer, cambiar, useValor };
 }

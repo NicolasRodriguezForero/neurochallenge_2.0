@@ -2,7 +2,7 @@
 
 Qué piezas tiene el sistema y cómo se conectan.
 
-Actualizado: 2026-12-24
+Actualizado: 2026-12-28
 
 ```mermaid
 flowchart LR
@@ -26,6 +26,8 @@ Los juegos corren en el navegador. El servidor entrega semillas, valida resultad
 | `src/progreso/` | Partidas guardadas, racha, niveles, logros, temas y huella |
 | `src/routes/` | Páginas. Las direcciones viejas (`/challenges/*`, `/signin`) redirigen |
 
+**Páginas ya escritas.** Al compilar, `prerender.mjs` guarda en HTML la portada, el catálogo, los 24 juegos y otras páginas fijas, para que se lean antes de que llegue el JavaScript. La lista está en `src/prerender.tsx`. Las demás direcciones usan `app.html`, vacía. Lo que depende del día o de la persona aparece al arrancar.
+
 **Reglas repetidas en dos lados.** El azar, la ronda del día, el reto de la semana y los puntos existen en `frontend/src/motor/` y en `backend/app/catalogo.py`. Las pruebas de ambos lados esperan los mismos valores. `backend/app/juegos.json` sale de las definiciones: `npm test -- -u` lo actualiza y la prueba falla si queda viejo.
 
 ## API
@@ -45,6 +47,7 @@ Los juegos corren en el navegador. El servidor entrega semillas, valida resultad
 | `POST /api/conteos` | Suma anónima: primera partida, regreso al día 1 y 7 | No |
 | `POST /api/salas`, `GET` y `WS /api/salas/{codigo}` | Salas y duelos | No |
 | `GET /api/salud` | Revisa la base | No |
+| `GET /api/salud/copia` | Falla si la última copia tiene más de 25 horas | No |
 
 ## Sesión y seguridad
 

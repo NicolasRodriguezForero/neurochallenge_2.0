@@ -41,6 +41,7 @@ function Ronda() {
         juego={juego}
         modo="diaria"
         fecha={fecha}
+        lugar={t(`Juego ${actual + 1} de 3`, `Game ${actual + 1} of 3`)}
         siguiente={
           <button className="boton" autoFocus onClick={() => setActual(actual + 1)}>
             {actual === 2 ? t("Ver mi huella", "See my fingerprint") : t("Siguiente juego", "Next game")}

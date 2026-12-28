@@ -13,6 +13,11 @@ const definicion: Definicion = {
     es: "Decide si la operación es correcta.",
     en: "Decide whether the operation is right.",
   },
+  pasos: [
+    { es: "Aparece una cuenta ya resuelta.", en: "A solved sum appears." },
+    { es: "Decide si el resultado está bien o está mal.", en: "Decide whether the result is right or wrong." },
+  ],
+  termina: { es: "Dura 30 segundos. Cada error te quita uno.", en: "It lasts 30 seconds. Each mistake costs you one." },
   unidad: { es: "aciertos", en: "correct" },
   menorEsMejor: false,
   escala: [4, 30],

@@ -1,0 +1,18 @@
+# Falla si la copia nocturna de la base no se hizo. GitHub avisa por correo
+# cuando un flujo programado falla. La copia corre a las 8:00 UTC.
+name: Copia de la base
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # La web se duerme sin visitas: los reintentos le dan tiempo de despertar
+      - run: curl -sS --fail-with-body --retry 5 --retry-delay 15 --retry-all-errors https://neuro-challenge.online/api/salud/copia

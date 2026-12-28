@@ -9,22 +9,20 @@ form.vista.estrecha { display: grid; gap: 20px; justify-items: start; }
 .enlace { text-decoration: underline; text-underline-offset: 3px; }
 .campo select { min-height: 48px; padding: 0 14px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--linea); color: var(--texto); width: 100%; }
 
-/* Verde al abrir la página; al bajar deja ver lo que pasa detrás */
-.cabecera { position: sticky; top: 0; z-index: 40; background: var(--ya); color: var(--oscuro); transition: background 0.25s, color 0.25s; }
+/* El verde de la marca, casi apagado sobre el fondo; al bajar deja ver lo que pasa detrás */
+.cabecera { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--ya) 13%, var(--fondo)); transition: background 0.25s; }
 .cabecera > .marco { display: flex; align-items: center; gap: 4px; min-height: 72px; }
 .logo { font: 800 1.2rem/1 var(--titulos); letter-spacing: -0.03em; display: flex; align-items: center; gap: 11px; margin-right: auto; }
 .marca-logo { width: 40px; height: 40px; flex: none; }
 .cabecera nav { display: flex; gap: 4px; }
 .cabecera nav a, .al-ranking { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; font-weight: 600; }
-.cabecera nav a:hover, .al-ranking:hover { background: rgb(4 18 11 / 0.12); }
-.cabecera nav a.active, .al-ranking.active { background: var(--oscuro); color: var(--texto); }
+.cabecera nav a:hover, .al-ranking:hover { background: rgb(255 255 255 / 0.08); }
+.cabecera nav a.active, .al-ranking.active { background: color-mix(in srgb, var(--ya) 16%, transparent); color: var(--ya); }
 .cabecera nav svg, .al-ranking svg { display: none; }
-.cuenta { margin-left: 14px; padding: 0 18px; line-height: 42px; border-radius: 12px; box-shadow: inset 0 0 0 2px currentColor; font-weight: 600; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cabecera.bajado { background: color-mix(in srgb, var(--fondo) 55%, transparent); color: var(--texto); }
+.cuenta { margin-left: 14px; padding: 0 18px; line-height: 42px; border-radius: 12px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 45%, transparent); font-weight: 600; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cabecera.bajado { background: color-mix(in srgb, var(--fondo) 55%, transparent); }
 /* En una capa aparte: sobre la cabecera, el desenfoque atraparía la barra fija del teléfono */
 .cabecera.bajado::before { content: ""; position: absolute; inset: 0; z-index: -1; backdrop-filter: blur(8px); }
-.bajado nav a:hover, .bajado .al-ranking:hover { background: rgb(255 255 255 / 0.1); }
-.bajado nav a.active, .bajado .al-ranking.active { background: none; color: var(--ya); }
 
 .pie-de-pagina { border-top: 1px solid var(--borde); color: var(--suave); font-size: 0.95rem; }
 .pie-de-pagina > .marco { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 30px 0; }

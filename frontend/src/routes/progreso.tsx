@@ -56,6 +56,7 @@ function Progreso() {
       <div className="niveles">
         {familias.map((f) => (
           <div key={f} style={{ "--color": FAMILIAS[f].color } as React.CSSProperties}>
+            <small className="nota">{t("Nivel", "Level")}</small>
             <span className="cifra">{nivelDe(xp[f])}</span>
             <strong>{t(FAMILIAS[f].nombre)}</strong>
             <div className="barra"><i style={{ width: `${avanceDe(xp[f]) * 100}%` }} /></div>
@@ -134,9 +135,9 @@ function PorJuego({ juego, jugados, lista, elegir }: PropsPorJuego) {
           {jugados.map((j) => <option key={j.slug} value={j.slug}>{t(j.nombre)}</option>)}
         </select>
       </label>
-      <Regla juego={juego} valores={valores.slice(-20)} />
+      <Regla key={juego.slug} juego={juego} valores={valores.slice(-20)} />
       <p>
-        {t("Mejor", "Best")}: <strong>{marca(juego, mejorDe(juego, valores))}</strong>. {t("Mediana", "Median")}: <strong>{marca(juego, mediana(valores.slice(-20)))}</strong>.{" "}
+        {t("Mejor", "Best")}: <strong>{marca(juego, mejorDe(juego, valores))}</strong>. {t("Lo que haces casi siempre", "Your usual")}: <strong>{marca(juego, mediana(valores.slice(-20)))}</strong>.{" "}
         {antes.length === TRAMO &&
           (esMejor(juego, mediana(ahora), mediana(antes))
             ? t("Vas mejorando frente a tus 5 anteriores.", "You're improving on your previous 5.")

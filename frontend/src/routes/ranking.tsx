@@ -15,6 +15,7 @@ function Pagina() {
   return (
     <section className="vista estrecha">
       <h1>{t("Ranking", "Ranking")}</h1>
+      <p className="nota" style={{ marginBottom: 20 }}>{t("Las mejores marcas de quienes tienen cuenta. Dedo y ratón van en tablas separadas porque no se juega igual de rápido.", "The best marks from people with an account. Touch and mouse have separate tables because the speed isn't the same.")}</p>
       <label className="campo">
         <span>{t("Qué comparar", "What to compare")}</span>
         <select value={cual} onChange={(e) => setCual(e.target.value)}>

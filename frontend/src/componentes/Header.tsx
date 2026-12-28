@@ -9,7 +9,7 @@ const ENLACES = [
   { to: "/", es: "Inicio", en: "Home", Icono: House, exacta: true },
   { to: "/juegos", es: "Juegos", en: "Games", Icono: Grid2x2 },
   { to: "/rafaga", es: "Ráfaga", en: "Rush", Icono: Zap },
-  { to: "/sala", es: "Salas", en: "Rooms", Icono: Users },
+  { to: "/sala", es: "En grupo", en: "Group", Icono: Users },
   { to: "/progreso", es: "Progreso", en: "Progress", Icono: ChartLine },
 ] as const;
 

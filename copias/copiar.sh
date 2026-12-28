@@ -27,4 +27,7 @@ aws s3api put-bucket-lifecycle-configuration --bucket "$BUCKET" --lifecycle-conf
     {"ID": "semanal", "Status": "Enabled", "Filter": {"Prefix": "semanal/"}, "Expiration": {"Days": 59}}
   ]
 }'
+# La API lee esta fecha y GitHub avisa por correo si se queda vieja (.github/workflows/copia.yml)
+psql "$DATABASE_URL" -qX -v ON_ERROR_STOP=1 -c "INSERT INTO ajustes (clave, valor) VALUES ('ultima_copia', to_jsonb(now()))
+  ON CONFLICT (clave) DO UPDATE SET valor = EXCLUDED.valor"
 echo "Listo"

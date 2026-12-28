@@ -40,12 +40,12 @@ export const cargarMicros = async (apagados: string[] = []) =>
       .map(async ({ slug, cargar }) => ({ slug, ...(await cargar()) }))
   );
 
-export const FAMILIAS: Record<Familia, { nombre: Texto; color: string }> = {
-  reflejos: { nombre: { es: "Reflejos", en: "Reflexes" }, color: "var(--reflejos)" },
-  memoria: { nombre: { es: "Memoria", en: "Memory" }, color: "var(--memoria)" },
-  atencion: { nombre: { es: "Atención", en: "Attention" }, color: "var(--atencion)" },
-  coordinacion: { nombre: { es: "Coordinación", en: "Coordination" }, color: "var(--coordinacion)" },
-  estrategia: { nombre: { es: "Estrategia", en: "Strategy" }, color: "var(--estrategia)" },
+export const FAMILIAS: Record<Familia, { nombre: Texto; lema: Texto; color: string }> = {
+  reflejos: { nombre: { es: "Reflejos", en: "Reflexes" }, lema: { es: "Responder rápido cuando algo cambia.", en: "Responding fast when something changes." }, color: "var(--reflejos)" },
+  memoria: { nombre: { es: "Memoria", en: "Memory" }, lema: { es: "Recordar lo que acabas de ver.", en: "Remembering what you just saw." }, color: "var(--memoria)" },
+  atencion: { nombre: { es: "Atención", en: "Attention" }, lema: { es: "Concentrarte sin caer en la trampa.", en: "Focusing without falling for the trick." }, color: "var(--atencion)" },
+  coordinacion: { nombre: { es: "Coordinación", en: "Coordination" }, lema: { es: "Que el ojo y la mano trabajen juntos.", en: "Getting eye and hand to work together." }, color: "var(--coordinacion)" },
+  estrategia: { nombre: { es: "Estrategia", en: "Strategy" }, lema: { es: "Pensar bien antes de decidir.", en: "Thinking before you decide." }, color: "var(--estrategia)" },
 };
 
 export const colorDe = (j: Definicion) => FAMILIAS[j.familia].color;

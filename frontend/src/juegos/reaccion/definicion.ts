@@ -13,6 +13,12 @@ const definicion: Definicion = {
     es: "Toca apenas cambie el color.",
     en: "Tap the moment the color changes.",
   },
+  pasos: [
+    { es: "Espera mientras la pantalla está roja.", en: "Wait while the screen is red." },
+    { es: "Apenas se ponga verde, toca donde quieras.", en: "As soon as it turns green, tap anywhere." },
+    { es: "Si tocas antes, ese intento no cuenta y lo repites.", en: "If you tap early, that try doesn't count and you repeat it." },
+  ],
+  termina: { es: "Termina después de unos pocos intentos.", en: "It ends after a few tries." },
   unidad: { es: "ms", en: "ms" },
   menorEsMejor: true,
   escala: [500, 180],

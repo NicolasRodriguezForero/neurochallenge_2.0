@@ -31,13 +31,20 @@ if (import.meta.env.PROD && "serviceWorker" in navigator)
     setTimeout(() => navigator.serviceWorker.register("/sw.js").catch(() => undefined), 4000)
   );
 
-// Render the app
-const rootElement = document.getElementById("root")!;
-if (!rootElement.innerHTML) {
-  const root = ReactDOM.createRoot(rootElement);
-  root.render(
+const raiz = document.getElementById("root")!;
+
+/* Se pinta cuando la página ya está lista: antes se veía el pie solo, y después saltaba.
+ * Mientras tanto se lee la versión que escribió prerender.mjs, si la hay. */
+async function arrancar() {
+  await router.load().catch(() => undefined); // si falla, lo muestra la página de error
+  if (document.documentElement.classList.contains("en-espera")) {
+    raiz.textContent = "";
+    document.documentElement.classList.remove("en-espera");
+  }
+  ReactDOM.createRoot(raiz).render(
     <StrictMode>
       <RouterProvider router={router} />
     </StrictMode>
   );
 }
+void arrancar();

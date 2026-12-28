@@ -33,4 +33,5 @@ export function aplicarAjustes() {
 
 export const sinMovimiento = () =>
   ajustes().quieto ||
+  typeof window === "undefined" ||
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
